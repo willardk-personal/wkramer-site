@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scratch Disk · moved to the MacBook</title><meta name="description" content="The Scratch Disk moved from the Mac mini to the MacBook Pro&#x27;s Ivanky dock on November 27, 2026.">
+<title>Scratch Disk · Mac mini setup</title><meta name="description" content="KingSpec 512 GB NVMe in a Fanxiang USB enclosure on the dock. Claude&#x27;s working space: 976 MB/s write, 900 read.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../site.css">
@@ -8,12 +8,47 @@
 <div class="mast one"><div class="wrap">
 <nav><a class="brand" href="../index.html">Willard Kramer</a><a href="../index.html">About</a><a href="../mac-mini.html" aria-current="page">Mac mini setup</a><a href="../macbook-pro.html">Mac Work Book Pro</a><a href="../dev-env.html">Dev environment</a><a href="../articles.html">Articles</a></nav>
 <div class="hero">
-<div class="eyebrow"><a href="../mac-mini.html">Mac mini setup</a> / Storage</div>
-<h1>Scratch Disk <em>moved</em></h1>
-<p class="lede">On November 27, 2026 the 512 GB Scratch Disk left the Mac mini's Wavlink dock for the MacBook Pro, where it sits in the Ivanky dock's built-in M.2 slot.</p>
+<div class="eyebrow"><a href="../mac-mini.html">Mac mini setup</a> / Storage / <b>10 Gb/s USB</b></div>
+<h1>Scratch Disk <em>KingSpec 512 GB</em></h1>
+<p class="lede">Working space. A KingSpec 512 GB NVMe drive in a Fanxiang USB enclosure, on the dock port that sits straight on its Intel USB hub. It holds Claude's temporary files, scripts and test results.</p>
+<div class="path" aria-label="Signal path from the Mac mini"><a class="hop" href="../mac-mini.html"><b>Mac mini M6</b><span>Mac18,5</span></a><div class="wire b-tb"><span>40 Gb/s · R2</span><i></i></div><a class="hop" href="wavlink-dock.html"><b>Wavlink dock</b><span>WL-UTD58</span></a><div class="wire b-usb"><span>USB hub · 10 Gb/s</span><i></i></div><div class="hop"><b>Fanxiang enclosure</b><span>Realtek RTL9210</span></div><div class="wire b-usb"><span>NVMe</span><i></i></div><div class="hop me"><b>KingSpec 512 GB</b><span>volume Scratch Disk</span></div></div>
+<div class="stats"><div class="stat"><b>976<small>MB/s</small></b><span>write</span></div><div class="stat"><b>900<small>MB/s</small></b><span>read</span></div><div class="stat"><b>40.5k<small>IOPS</small></b><span>random 4k read</span></div><div class="stat"><b>51<small>°C</small></b><span>on its screen</span></div></div>
 </div></div></div>
 <div class="wrap"><main>
-<p><a href="../macbook/scratch-disk.html">Its page is now with the MacBook Pro &rarr;</a></p><p class="note-t">The mini's temporary files moved to <a href="data.html">DATA</a>.</p>
+<section><h2>The drive and its enclosure</h2>
+<div class="scroll"><table class="spec"><tbody>
+<tr><td>Drive</td><td>KingSpec 512 GB M.2 NVMe, PCIe Gen3 x4, 2280. The bridge reports it as "NE-512 2280".</td></tr>
+<tr><td>Enclosure</td><td>Fanxiang USB enclosure with a status screen, Realtek RTL9210 bridge <span class="mono">(0bda:9210)</span>. The same model as SSD BACKUP's. A UGREEN enclosure until December 2.</td></tr>
+<tr><td>Link</td><td>USB 10 Gb/s</td></tr>
+<tr><td>Where</td><td>A Wavlink port straight on the dock's Intel USB hub, with no Parade hubs in between <span class="mono">(location 0x01210000)</span></td></tr>
+<tr><td>Volume</td><td>Scratch Disk (APFS, owners disabled). About 126 GB used of 512 GB.</td></tr>
+<tr><td>History</td><td>The second of two identical KingSpecs, the mini's Scratch Disk since November 28. The first one went to the <a href="../macbook/scratch-disk.html">MacBook's Ivanky dock</a> on November 27.</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>Measured speed</h2>
+<div class="bars"><div class="bar b-usb"><div class="lab">Fanxiang, dock Intel-hub port<small>Dec 2</small></div><div class="t w"><i style="width:64.0%"></i><span>976 <em>MB/s write</em></span></div><div class="t r"><i style="width:59.0%"></i><span>900 <em>MB/s read</em></span></div></div>
+<div class="bar b-usb"><div class="lab">UGREEN, same port<small>Nov 28</small></div><div class="t w"><i style="width:64.0%"></i><span>976 <em>MB/s write</em></span></div><div class="t r"><i style="width:55.7%"></i><span>849 <em>MB/s read</em></span></div></div>
+<div class="bar b-usb"><div class="lab">UGREEN, mini front USB-C<small>Nov 28</small></div><div class="t w"><i style="width:67.7%"></i><span>1,032 <em>MB/s write</em></span></div><div class="t r"><i style="width:64.6%"></i><span>985 <em>MB/s read</em></span></div></div>
+<div class="bar b-usb"><div class="lab">UGREEN, dock orange USB-A<small>Nov 28, two Parade hubs down</small></div><div class="t w"><i style="width:62.5%"></i><span>953 <em>MB/s write</em></span></div><div class="t r"><i style="width:17.8%"></i><span>271 <em>MB/s read</em></span></div></div></div>
+<p class="note-t">fio, 8 GB direct I/O, median of three. The bar scale ends at 1,250 MB/s, the ceiling of a 10 Gb/s USB link. No errors in any run.</p>
+<div class="scroll"><table class=""><thead><tr><th>Small random I/O</th><th>Fanxiang, Dec 2</th><th>UGREEN, same port, Nov 28</th></tr></thead><tbody>
+<tr><td>4k read, queue depth 32</td><td>40.5k IOPS</td><td>40.7k IOPS</td></tr>
+<tr><td>4k read, queue depth 1</td><td>5.5k IOPS</td><td>6.0k IOPS</td></tr>
+<tr><td>4k 70/30 mix, queue depth 32</td><td>14.6k / 6.3k IOPS</td><td>19.1k / 8.2k IOPS</td></tr>
+</tbody></table></div>
+<p>In the Fanxiang, sequential reads rose 6% and writes held. The read/write mix came out about a quarter slower, most likely the enclosure's firmware; it makes no difference for scratch files. The fastest spot is the mini's front USB-C, but both front ports carry the Time Machine drives. On the dock's orange USB-A ports, two hubs down, reads stuck near 270 MB/s.</p>
+</section>
+<section><h2>Health</h2>
+<div class="scroll"><table class="spec"><tbody>
+<tr><td>Temperature</td><td>51 °C, just after the speed test</td></tr>
+<tr><td>Health</td><td>100%</td></tr>
+<tr><td>Written</td><td>1.58 TB in all</td></tr>
+<tr><td>Power</td><td>4.92 V at 0.144 A, about 0.7 W</td></tr>
+</tbody></table></div>
+<p class="note-t">Read off the Fanxiang's screen, December 2, 2026. macOS cannot read SMART data through the USB bridge.</p>
+</section>
+<p class="note-t">Read from system_profiler, smartctl and fio on the Mac mini. Checked December 2, 2026.</p>
+<div class="pager"><a href="backup-hdd.html">&larr; Backup</a><a href="../mac-mini.html">All devices</a><a href="ktc-h24t7.html">KTC H24T7 &rarr;</a></div>
 </main>
 <footer>Willard Kramer &middot; New York, NY &middot; <a href="mailto:willardk@gmail.com">willardk@gmail.com</a></footer>
 </div></body></html>
