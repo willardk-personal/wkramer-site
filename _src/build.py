@@ -118,8 +118,8 @@ D.append(dict(
         ]),
             '<p class="note-t">It is a Thunderbolt 5 dock, but the mini\'s ports are Thunderbolt 4, so the link runs at 40 Gb/s. That is the top speed the mini offers.</p>'),
         sec("What is plugged into it", table(["Dock port", "Device", "Link", "Carried by"], [
-            ("Thunderbolt", '<a href="media.html">Media</a> · Crucial P310 in a Mokin enclosure', "40 Gb/s USB4", "Thunderbolt"),
-            ("Thunderbolt", '<a href="data.html">DATA</a> · Samsung 990 PRO in a second Mokin enclosure', "40 Gb/s USB4", "Thunderbolt"),
+            ("Thunderbolt", '<a href="media.html">Media</a> · Crucial P310 in an ACASIS enclosure (since December 12)', "40 Gb/s", "Thunderbolt"),
+            ("Thunderbolt", '<a href="data.html">DATA</a> · Samsung 990 PRO in a Mokin enclosure', "40 Gb/s USB4", "Thunderbolt"),
             ("Thunderbolt (front, 30 W)", "iPad mini or iPhone · charging at the full 30 W (15 V / 2 A USB-C PD)", "10 Gb/s USB 3, over USB4", "USB 3 hub, tunneled"),
             ("USB, straight on the Intel hub", '<a href="scratch-disk.html">Scratch Disk</a> · KingSpec 512 GB in a Fanxiang enclosure', "10 Gb/s", "USB 3 hub"),
             ("USB 3 hub", 'USB storage device, unidentified, likely a card reader <span class="mono">(05e3:0764)</span>', "5 Gb/s", "USB 3 hub, behind a Parade hub"),
@@ -142,65 +142,66 @@ D.append(dict(
                 ("ACASIS first, Mokin second", "ACASIS came up at 40 Gb/s. The Mokin's drive failed to attach, mounted unwritable, then dropped."),
                 ("Mokin alone", "Stable at 40 Gb/s."),
             ]),
-            '<p>Whichever enclosure connected second lost. Each port supplies about 15 W of bus power, and that is the likely cause, though the logs cannot prove it: no PCIe or NVMe errors, and the overcurrent counters stayed at 0. A dock with its own power supply fixes it. Both enclosures run behind the Wavlink at 40 Gb/s with no drops. Only during a one-day trial, November 22 to 23, did DATA run from the mini\'s own port.</p>'),
+            '<p>Whichever enclosure connected second lost. Each port supplies about 15 W of bus power, and that is the likely cause, though the logs cannot prove it: no PCIe or NVMe errors, and the overcurrent counters stayed at 0. A dock with its own power supply fixes it. Both enclosures run behind the Wavlink at 40 Gb/s with no drops. Since December 12 they are Media\'s ACASIS and DATA\'s Mokin. Only during a one-day trial, November 22 to 23, did DATA run from the mini\'s own port.</p>'),
         sec("Keep monitors off it", '<p>DisplayPort video reserves outbound Thunderbolt bandwidth, the same direction drive writes use. With the main KTC (1440p at 180 Hz) on the dock, Media\'s writes capped near 1.5 GB/s; with no display on it they reach about 3 GB/s. Reads were barely affected. From November 22 to 23 the main monitor ran through the dock to free a port for DATA. That trial was undone after the screen stayed dark following a restart, cause not found. Both monitors plug into the mini directly.</p>'),
     ]))
 
 # ---------------------------------------------------------------- Media
 D.append(dict(
-    slug="media", name="Media", em="Crucial P310 2 TB", group="Storage", bus="tb", spd="40 Gb/s · Gen4 x4",
-    card="Crucial P310 2 TB in a fanless Mokin USB4 enclosure. The Plex and Apple TV streaming source.",
-    lede="The streaming library. A Crucial P310 2 TB NVMe drive in a fanless Mokin USB4 enclosure, behind the Wavlink dock.",
-    path=[MINI, UPLINK, DOCK, ("wire", "40 Gb/s USB4", "tb"), ("node", "Mokin enclosure", "ASMedia 246x", None), ("wire", "PCIe Gen4 x4", "tb"), ("node", "Crucial P310 2 TB", "volume Media", "me")],
-    stats=[("3,816", "MB/s", "read, alone"), ("2,972", "MB/s", "write, alone"), ("934", "GB", "used of 2 TB"), ("51", "°C", "idle")],
+    slug="media", name="Media", em="Crucial P310 2 TB", group="Storage", bus="tb", spd="40 Gb/s · Gen3 x4",
+    card="Crucial P310 2 TB in an ACASIS enclosure with a fan. The Plex and Apple TV streaming source.",
+    lede="The streaming library. A Crucial P310 2 TB NVMe drive in an ACASIS TBU405Pro enclosure with a fan, behind the Wavlink dock. It moved there from a fanless Mokin USB4 enclosure on December 12, after reaching 77 °C the night before.",
+    path=[MINI, UPLINK, DOCK, ("wire", "40 Gb/s", "tb"), ("node", "ACASIS enclosure", "TBU405Pro, with a fan", None), ("wire", "PCIe Gen3 x4", "tb"), ("node", "Crucial P310 2 TB", "volume Media", "me")],
+    stats=[("3,162", "MB/s", "read, alone"), ("2,534", "MB/s", "write, alone"), ("934", "GB", "used of 2 TB"), ("30", "°C", "idle")],
     body=[
         sec("The drive and its enclosure", spec([
             ("Drive", 'Crucial P310 2 TB <span class="mono">(CT2000P310SSD8)</span>, QLC flash, firmware VACR011'),
-            ("Drive link", "PCIe Gen4, 4 lanes, 16 GT/s"),
-            ("Enclosure", "Mokin USB4 enclosure, fanless"),
-            ("Enclosure chip", 'ASMedia 246x <span class="mono">(device 0x2463)</span>, firmware 4b.29'),
-            ("Enclosure link", "40 Gb/s USB4, on a Wavlink Thunderbolt port"),
+            ("Drive link", "PCIe Gen3, 4 lanes, 8 GT/s, the ACASIS limit (Gen4 in the Mokin)"),
+            ("Enclosure", "ACASIS TBU405Pro, with a fan, since December 12. Before that a fanless Mokin USB4 enclosure (ASMedia 246x, firmware 4b.29), now a spare."),
+            ("Enclosure link", "40 Gb/s, on the Wavlink Thunderbolt port the Mokin used"),
             ("Volume", "Media (APFS), formerly EXTERNAL-2TB. 934 GB used, 1.07 TB free."),
             ("Job", "Source for Plex and Apple TV streaming. A 4K remux needs about 12 MB/s."),
         ])),
         sec("Measured speed", bars([
-            ("Direct on the mini", "Nov 6, 4 GB", 3210, 3845, "tb"),
-            ("Behind the dock", "Nov 23, 8 GB, alone", 2972, 3816, "tb"),
+            ("ACASIS, behind the dock", "Dec 12, 8 GB, alone", 2534, 3162, "tb"),
+            ("Mokin, direct on the mini", "Nov 6, 4 GB", 3210, 3845, "tb"),
+            ("Mokin, behind the dock", "Nov 23, 8 GB, alone", 2972, 3816, "tb"),
             ("Behind the dock", "Nov 23, DATA busy too", 1788, 2008, "tb"),
             ("With the main display on the dock", "Nov 22 trial, alone", 1481, 3608, "tb"),
             ("Sustained write", "after the cache fills", 900, 0, "tb"),
         ]),
-            '<p class="note-t">fio with direct I/O. Random 4k at queue depth 32 (70% read): 55k read and 23k write operations per second with the drive cool (November 22).</p>',
+            '<p class="note-t">fio with direct I/O, median of three. In the ACASIS on December 12: random 4k reads at 108k operations per second at queue depth 32 and 9.9k at queue depth 1. In the Mokin, random 4k at queue depth 32 (70% read): 55k read and 23k write operations per second with the drive cool (November 22).</p>',
+            '<p>The ACASIS reaches the drive at PCIe Gen3, so it reads about 17% slower and writes about 15% slower than in the Mokin. Streaming needs about 12 MB/s per 4K remux, so that loss doesn\'t matter here.</p>',
             '<p>Short writes land in a fast cache at about 3 GB/s. Once the cache fills, writes settle near 0.9 GB/s, which is the limit of QLC flash. Reads are not affected. During the November 22 trial, with the main display on the dock, writes arrived at no more than about 1.5 GB/s.</p>'),
-        sec("Heat", '<p>The enclosure has no fan. The drive sits at 43 to 55 °C in normal use. It reached 70 °C after about 400 GB of nonstop writes, and 77 °C in a stress test that pushed about 560 GB of I/O in 8 minutes. It never throttled. In the November 23 load test it went from 55 to 61 °C. A longer retest on November 22 peaked at 77 °C, with no errors or drops. The critical limit is 85 °C. A heatsink or some airflow would help on very long runs.</p>'),
+        sec("Heat", '<p>The drive reached 77 °C again on the night of December 11 in the fanless Mokin, so on December 12 it moved to the ACASIS, which has a fan. There it sat at 30 °C idle and went from 31 to 34 °C in the speed test. That run was short, so it is not a long-write test.</p><p>In the Mokin, which has no fan, the drive sat at 43 to 55 °C in normal use. It reached 70 °C after about 400 GB of nonstop writes, and 77 °C in a stress test that pushed about 560 GB of I/O in 8 minutes. It never throttled. In the November 23 load test it went from 55 to 61 °C. A longer retest on November 22 peaked at 77 °C, with no errors or drops. The critical limit is 85 °C. A heatsink or some airflow would help on very long runs.</p>'),
         sec("Health", spec([
             ("Wear", "0% used, 100% spare"),
-            ("Written / read", "7.26 TB / 11.9 TB"),
-            ("Power-on time", "1,151 hours, 116 power cycles"),
-            ("Unsafe shutdowns", "56"),
+            ("Written", "8.16 TB"),
+            ("Unsafe shutdowns", "59"),
             ("Media errors", "0"),
         ]),
-            '<p class="note-t">From smartctl, November 23, 2026 (SMART status passed). It was pulled while mounted during the November 22 swap, and verified clean afterwards. Most of the unsafe shutdowns come from unplugging without ejecting during the October troubleshooting. Eject first.</p>'),
+            '<p class="note-t">From smartctl, December 12, 2026. On November 23: 7.26 TB written, 11.9 TB read, 1,151 hours, 56 unsafe shutdowns, SMART status passed. It was pulled while mounted during the November 22 swap, and verified clean afterwards. Most of the unsafe shutdowns come from unplugging without ejecting during the October troubleshooting. Eject first.</p>'),
     ]))
 
 # ---------------------------------------------------------------- DATA
 D.append(dict(
     slug="data", name="DATA", em="Samsung 990 PRO 1 TB", group="Storage", bus="tb", spd="40 Gb/s · Gen4 x4",
     card="Samsung 990 PRO 1 TB in a fanless Mokin USB4 enclosure. The fastest drive here for small random work.",
-    lede="The working drive. A Samsung 990 PRO 1 TB in a fanless Mokin USB4 enclosure, on a dock port next to Media's Mokin. It moved there from an ACASIS Thunderbolt 3 enclosure on November 13, and spent November 22 to 23 on the mini's own port R4.",
+    lede="The working drive. A Samsung 990 PRO 1 TB in a fanless Mokin USB4 enclosure, on a dock port next to Media's ACASIS. FileVault-encrypted since December 11. It moved there from an ACASIS Thunderbolt 3 enclosure on November 13, and spent November 22 to 23 on the mini's own port R4.",
     path=[MINI, UPLINK, DOCK, ("wire", "40 Gb/s USB4", "tb"), ("node", "Mokin enclosure", "ASMedia 246x", None), ("wire", "PCIe Gen4 x4", "tb"), ("node", "990 PRO 1 TB", "volume DATA", "me")],
-    stats=[("3,835", "MB/s", "read, alone"), ("3,669", "MB/s", "write, alone"), ("112k", "IOPS", "random 4k read"), ("39", "°C", "idle")],
+    stats=[("3,830", "MB/s", "read, alone"), ("3,652", "MB/s", "write, alone"), ("151k", "IOPS", "random 4k read"), ("39", "°C", "idle")],
     body=[
         sec("The drive and its enclosure", spec([
             ("Drive", "Samsung SSD 990 PRO 1 TB, firmware 3B2QJXD7"),
             ("Drive link", "PCIe Gen4, 4 lanes, 16 GT/s, the drive's full link"),
-            ("Enclosure", "Mokin USB4 enclosure, fanless. Until November 13 an ACASIS TBU405Pro (Thunderbolt 3), now a spare."),
+            ("Enclosure", "Mokin USB4 enclosure, fanless. Until November 13 an ACASIS TBU405Pro (Thunderbolt 3), which holds Media since December 12."),
             ("Enclosure chip", 'ASMedia 246x <span class="mono">(device 0x2463)</span>, firmware 53.26'),
             ("Enclosure link", "40 Gb/s USB4, on a Wavlink Thunderbolt port next to Media, on the dock's power. On the mini's port R4 from November 22 to 23."),
-            ("Volume", "DATA (APFS, not encrypted), formerly SAMSUNG SSD. 103 GB used, 897 GB free."),
+            ("Volume", "DATA (APFS, FileVault-encrypted since December 11), formerly SAMSUNG SSD. 103 GB used, 897 GB free (November 22)."),
             ("History", "Came over from the MacBook Pro."),
         ])),
         sec("Measured speed", bars([
+            ("Encrypted, behind the dock", "Dec 11, 8 GB, alone", 3652, 3830, "tb"),
             ("Mokin, behind the dock", "Nov 23, 8 GB, alone", 3669, 3835, "tb"),
             ("Mokin, behind the dock", "Nov 23, Media busy too", 2232, 2011, "tb"),
             ("Mokin, on the mini's R4", "Nov 22 trial, alone", 3677, 3861, "tb"),
@@ -208,11 +209,12 @@ D.append(dict(
             ("Sustained write", "Nov 13, 3 minutes nonstop", 3674, 0, "tb"),
             ("ACASIS, behind the dock", "Nov 11, 8 GB, alone", 2930, 3170, "tb"),
         ], 3861),
+            '<p>Encryption finished on December 11 at about 3.6% a minute while the drive was mounted. The test right after it, against the same test on November 28: sequential speed unchanged (3,652 MB/s write and 3,830 read, against 3,672 and 3,828), random 4k reads at queue depth 32 down 15% (151k operations per second, against 178k), and at queue depth 1 down 4% (16.3k, against 17.0k).</p>',
             '<p class="note-t">fio with direct I/O. Random 4k at queue depth 32 (70% read): 112k read and 48k write operations per second on November 20, the same as in the ACASIS. That is more than twice the internal SSD (43k and 18k) in the same test. On November 13, the first day in the Mokin, it measured 3,660 MB/s write and 3,831 read. A retest that evening, after the move to the 15 W port, gave 3,490 MB/s write and 3,624 read. Media, which did not move, dropped by the same 5%, so that is run-to-run spread, not the port.</p>'),
         sec("Heat", '<p>The Mokin has no fan. Its thermal pad presses the drive against the aluminum case, which works as the heatsink, so the case feels warm in use. The 3-minute sustained write rewrote a 64 GB file, 661 GB in all, at a steady 3,674 MB/s. The drive went from 31 to 42 °C, far below where it would slow down.</p>'),
         sec("Thunderbolt 3 against USB4", table(["Standard", "Speed", "In this setup"], [
-            ("Thunderbolt 3 (2015)", "40 Gb/s", "The ACASIS enclosure DATA used until November 13"),
-            ("USB4 (2019)", "20 or 40 Gb/s", 'The Mokin enclosures holding DATA and <a href="media.html">Media</a>'),
+            ("Thunderbolt 3 (2015)", "40 Gb/s", "The ACASIS enclosure DATA used until November 13, and Media since December 12"),
+            ("USB4 (2019)", "20 or 40 Gb/s", 'The Mokin enclosure holding DATA (and <a href="media.html">Media</a> until December 12)'),
             ("Thunderbolt 4 (2020)", "40 Gb/s", "The mini's three back ports"),
             ("Thunderbolt 5 (2024)", "80 or 120 Gb/s", 'The <a href="wavlink-dock.html">Wavlink dock</a>, held to 40 Gb/s by the mini'),
         ]),
@@ -221,10 +223,10 @@ D.append(dict(
             ("Wear", "0% used, 100% spare"),
             ("Written / read", "3.71 TB / 1.92 TB"),
             ("Power-on time", "942 hours, 140 power cycles"),
-            ("Unsafe shutdowns", "70"),
+            ("Unsafe shutdowns", "72 (December 11)"),
             ("Media errors", "0"),
         ]),
-            '<p class="note-t">From smartctl, November 23, 2026 (SMART status passed). The count went from 58 to 61 when the drive was moved on November 10, to 63 with the enclosure swap on November 13, and to 68 by November 15, which included a forced restart. It read 70 after the November 22 swap and was unchanged on November 23. Eject before unplugging.</p>'),
+            '<p class="note-t">From smartctl, November 23, 2026 (SMART status passed); unsafe shutdowns and errors re-read December 11. The count went from 58 to 61 when the drive was moved on November 10, to 63 with the enclosure swap on November 13, and to 68 by November 15, which included a forced restart. It read 70 after the November 22 swap and was unchanged on November 23. Eject before unplugging.</p>'),
     ]))
 
 # ---------------------------------------------------------------- SSD BACKUP
@@ -533,10 +535,10 @@ hub = "\n".join([
             ("Mac mini → " + L("ktc-h24t7", "KTC H24T7") + '<br><span class="sub">Main, right. Port R4, USB-C to DP cable</span>', "DP alt mode", "DP 4 lanes, HBR3", "4 lanes, top rate, no compression · 180 Hz, VRR", OK),
             ("Mac mini → " + L("ssd-backup", "SSD BACKUP") + '<br><span class="sub">Front USB-C, Fanxiang enclosure</span>', "Realtek RTL9210", "10 Gb/s", "10 Gb/s", OK),
             ("Mac mini → " + L("backup-hdd", "Backup") + " · WD Elements" + '<br><span class="sub">Second front USB-C</span>', "WD USB bridge", "5 Gb/s", "5 Gb/s", OK),
-            ("Wavlink → Media's Mokin enclosure", "ASMedia 246x", "40 Gb/s", "40 Gb/s USB4", OK),
-            ("↳ " + L("media", "Media") + " · Crucial P310", "Crucial P310 (QLC)", "PCIe Gen4 x4", "Gen4 x4, 16 GT/s", OK),
+            ("Wavlink → Media's ACASIS enclosure" + '<br><span class="sub">Since December 12, on the port the Mokin used</span>', "ACASIS TBU405Pro", "40 Gb/s", "40 Gb/s", OK),
+            ("↳ " + L("media", "Media") + " · Crucial P310", "Crucial P310 (QLC)", "PCIe Gen3 x4 (enclosure)", "Gen3 x4, 8 GT/s", OK),
             ("Wavlink → DATA\'s Mokin enclosure", "ASMedia 246x", "40 Gb/s", "40 Gb/s USB4", OK),
-            ("↳ " + L("data", "DATA") + " · Samsung 990 PRO", "Samsung 990 PRO", "PCIe Gen4 x4", "Gen4 x4, 16 GT/s", OK),
+            ("↳ " + L("data", "DATA") + " · Samsung 990 PRO" + '<br><span class="sub">FileVault-encrypted since December 11</span>', "Samsung 990 PRO", "PCIe Gen4 x4", "Gen4 x4, 16 GT/s", OK),
             ("Wavlink → iPad mini" + '<br><span class="sub">Front 30 W port, 80 Gb/s cable, also used for the iPhone</span>', "Apple iPad mini", "10 Gb/s (iPad USB 3)", "10 Gb/s, over USB4", OK),
             ("↳ iPad mini charging", "USB-C PD", "30 W", "15 V / 2 A = 30 W", OK),
             ("Wavlink → " + L("scratch-disk", "Scratch Disk") + '<br><span class="sub">Fanxiang enclosure, port straight on the Intel hub</span>', "Realtek RTL9210", "10 Gb/s", "10 Gb/s", OK),
@@ -545,35 +547,35 @@ hub = "\n".join([
             ("Wavlink → " + L("blu-ray", "Blu-ray burner") + " · LG BU40N", "ASUS External Drive bridge", "USB 2", "480 Mb/s", OK),
             ("Mac mini → " + L("home-network", "home network") + '<br><span class="sub">en0, into the ACASIS 2.5GbE switch</span>', "Built-in 2.5GbE", "2.5 Gb/s", "2500Base-T full duplex", OK),
         ])),
-    sec("Drive speeds", '<p class="note-t">fio, 8 GB direct I/O. DATA and Media are the median of three runs on November 23. The internal SSD and SSD BACKUP were last tested November 20, on the same layout; the Scratch Disk on December 2.</p>',
+    sec("Drive speeds", '<p class="note-t">fio, 8 GB direct I/O. DATA and Media are the median of three runs: DATA encrypted on December 11, Media in the ACASIS on December 12. The both-at-once runs are from November 23, with Media still in the Mokin. The internal SSD and SSD BACKUP were last tested November 20, on the same layout; the Scratch Disk on December 2.</p>',
         bars([
             ("Internal SSD", "alone, Nov 20", 5781, 6473, "usb2"),
-            ("DATA · 990 PRO", "alone", 3669, 3835, "tb"),
-            ("Media · P310", "alone", 2972, 3816, "tb"),
+            ("DATA · 990 PRO", "alone, encrypted, Dec 11", 3652, 3830, "tb"),
+            ("Media · P310", "alone, ACASIS, Dec 12", 2534, 3162, "tb"),
             ("SSD BACKUP · SN350", "alone, read-only, Nov 20", None, 866, "usb"),
             ("Scratch Disk · KingSpec", "alone, Fanxiang, Dec 2", 976, 900, "usb"),
         ], 7456),
         bars([
             ("DATA · 990 PRO", "both at once", 2232, 2011, "tb"),
-            ("Media · P310", "both at once", 1788, 2008, "tb"),
+            ("Media · P310", "both at once, Mokin, Nov 23", 1788, 2008, "tb"),
             ("DATA + Media", "total, both on the dock", 4021, 4019, "tb"),
             ("DATA + Media", "total, Nov 22 trial with DATA on R4", 5144, 7456, "tb"),
         ], 7456),
         '<p class="note-t">Both charts share one scale. Together the two NVMe drives split the dock\'s 40 Gb/s link, about 4 GB/s each way, within 1% of the November 22 run before the trial. No errors; DATA 41 °C and Media 61 °C afterwards. The last bar is the one-day trial with DATA on its own port and the main display on the dock: faster together, but it halved Media\'s writes and was undone on November 23 after the main screen stayed dark following a restart.</p>'),
     sec("Storage", table(["Volume", "Drive", "Used", "Size", "Temp"], [
         ("Macintosh HD", "Apple 512 GB internal", "283 GB", "494 GB", "35 °C"),
-        (L("media", "Media"), "Crucial P310 2 TB, Mokin enclosure", "934 GB", "2.0 TB", "51 °C"),
-        (L("data", "DATA"), "Samsung 990 PRO 1 TB, Mokin enclosure", "103 GB", "1.0 TB", "39 °C"),
+        (L("media", "Media"), "Crucial P310 2 TB, ACASIS enclosure (fan)", "934 GB", "2.0 TB", "30 °C"),
+        (L("data", "DATA"), "Samsung 990 PRO 1 TB, Mokin enclosure, encrypted", "103 GB", "1.0 TB", "39 °C"),
         (L("ssd-backup", "SSD BACKUP"), "WD Green SN350 2 TB, Fanxiang enclosure", "1.32 TB", "2.0 TB", "44 °C"),
         (L("scratch-disk", "Scratch Disk"), "KingSpec 512 GB NVMe, Fanxiang enclosure on the dock", "126 GB", "512 GB", "51 °C"),
         (L("backup-hdd", "Backup"), "WD Elements 4 TB hard drive", "2.7 TB", "4.0 TB", "—"),
-    ], num=(2, 3, 4)), '<p class="note-t">Used space November 22; idle temperatures November 23 for DATA and Media, November 22 for the internal SSD. macOS cannot read temperatures through the USB enclosures; SSD BACKUP\'s and the Scratch Disk\'s come off their Fanxiang screens (November 30 and December 2). DATA and Media passed a file system check on November 22, the others on November 16.</p>'),
+    ], num=(2, 3, 4)), '<p class="note-t">Used space November 22; idle temperatures November 23 for DATA, December 12 for Media in the ACASIS, November 22 for the internal SSD. macOS cannot read temperatures through the USB enclosures; SSD BACKUP\'s and the Scratch Disk\'s come off their Fanxiang screens (November 30 and December 2). DATA and Media passed a file system check on November 22, the others on November 16.</p>'),
     sec("Network", table(["Interface", "Link", "Down", "Up", "Idle ping"], [
         ("en0 · wired", "2.5GbE via the ACASIS switch, carries the traffic", "2.30 Gb/s", "2.31 Gb/s", "11.0 ms"),
         ("en1 · Wi-Fi 7", "6 GHz, 160 MHz, 2161 Mb/s link", "743 Mb/s", "937 Mb/s", "13.3 ms"),
     ], num=(2, 3, 4)), '<p class="note-t">Both measured November 20, 2026. Full details are on the ' + L("home-network", "home network page") + '. The internet line is fine at about 2.3 Gb/s each way. Wi-Fi moved from 5 GHz to 6 GHz and roughly tripled, but it is still about a third of wired speed, so the mini stays on the cable.</p>'),
     '<section><h2>Worth remembering</h2><div class="callouts">'
-    '<div class="callout attn"><h3>Eject before unplugging</h3><p>Unsafe shutdowns on record: P310 56, 990 PRO 70, internal 11. All drives report no data errors.</p></div>'
+    '<div class="callout attn"><h3>Eject before unplugging</h3><p>Unsafe shutdowns on record: P310 59 (December 12), 990 PRO 72 (December 11), internal 11. All drives report no data errors.</p></div>'
     '<div class="callout attn"><h3>Video is king: a dock does video or fast drives</h3><p>Display traffic is reserved first on the Thunderbolt link. With a monitor on this dock, drive writes fell from about 3 GB/s to 1.5 GB/s. So the dock carries the SSDs and both monitors plug into the mini. A one-day trial on November 22 put the main monitor on the dock; it was undone the next day. The <a href="macbook-pro.html">MacBook</a> makes the opposite choice.</p></div>'
     '<div class="callout"><h3>Two enclosures need the dock</h3><p>The mini runs only one bus-powered NVMe enclosure reliably. The Wavlink\'s own power supply lets both run at 40 Gb/s.</p></div>'
     '<div class="callout"><h3>No spare lane</h3><p>DATA and Media rarely transfer at the same time, so sharing the dock is fine. All three back Thunderbolt ports are taken (two monitors and the dock), so neither drive can get a port of its own.</p></div>'
@@ -586,7 +588,7 @@ hub = "\n".join([
         ("Internal SSD", "512 GB", "1 TB"),
         ("Thunderbolt", "Thunderbolt 4, 40 Gb/s", "Thunderbolt 5, up to 120 Gb/s"),
     ]), '<p class="note-t">The MacBook Pro is no longer cabled to the mini. It runs from its own dock. See the <a href="macbook-pro.html">MacBook Pro page</a>.</p>'),
-    sec("Desk layout PDFs", '<p class="note-t">Printable layouts of both desks, read from macOS (the mini on November 23, 2026, updated December 2; the MacBook on November 27): a port diagram, every negotiated link, storage, measured speeds and notes.</p>', '<div class="grid"><a class="card" href="downloads/mac-mini-desk-layout-2026-12-02.pdf"><span class="spd">PDF · Dec 2, 2026</span><b>Mac mini desk layout</b><span>Both monitors on the mini\'s own ports over DisplayPort, the Wavlink dock with Media, DATA and the Scratch Disk, both Time Machine drives on the front ports, and the drive tests through December 2.</span><span class="go">Open PDF &rarr;</span></a><a class="card" href="downloads/macbook-pro-desk-layout-2026-11-27.pdf"><span class="spd">PDF · Nov 27, 2026</span><b>MacBook Pro desk layout</b><span>The work-from-home MacBook on the Ivanky 13-in-1 USB-C dock, one monitor on its own HDMI, the backups, the 2.5 GbE adapter and the network speed tests.</span><span class="go">Open PDF &rarr;</span></a></div>'),
+    sec("Desk layout PDFs", '<p class="note-t">Printable layouts of both desks, read from macOS (the mini on November 23, 2026, updated December 12; the MacBook on November 27): a port diagram, every negotiated link, storage, measured speeds and notes.</p>', '<div class="grid"><a class="card" href="downloads/mac-mini-desk-layout-2026-12-12.pdf"><span class="spd">PDF · Dec 12, 2026</span><b>Mac mini desk layout</b><span>Both monitors on the mini\'s own ports over DisplayPort, the Wavlink dock with Media (now in an ACASIS with a fan), DATA (encrypted) and the Scratch Disk, both Time Machine drives on the front ports, and the drive tests through December 12.</span><span class="go">Open PDF &rarr;</span></a><a class="card" href="downloads/macbook-pro-desk-layout-2026-11-27.pdf"><span class="spd">PDF · Nov 27, 2026</span><b>MacBook Pro desk layout</b><span>The work-from-home MacBook on the Ivanky 13-in-1 USB-C dock, one monitor on its own HDMI, the backups, the 2.5 GbE adapter and the network speed tests.</span><span class="go">Open PDF &rarr;</span></a></div>'),
     '<section><h2>Earlier snapshots</h2><p class="note-t">How the desk looked on October 19, 2026, before the Wavlink dock and the KTC monitor: the <a href="mac-mini-m6-scan.html">full scan</a> and the <a href="mac-mini-map.html">chip and dock map</a>.</p></section>',
 ])
 hero = (f'<div class="eyebrow">Checked {CHECKED}, updated December 2, 2026 · Mac18,5</div>\n'

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Media · Mac mini setup</title><meta name="description" content="Crucial P310 2 TB in a fanless Mokin USB4 enclosure. The Plex and Apple TV streaming source.">
+<title>Media · Mac mini setup</title><meta name="description" content="Crucial P310 2 TB in an ACASIS enclosure with a fan. The Plex and Apple TV streaming source.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../site.css">
@@ -8,45 +8,45 @@
 <div class="mast one"><div class="wrap">
 <nav><a class="brand" href="../index.html">Willard Kramer</a><a href="../index.html">About</a><a href="../mac-mini.html" aria-current="page">Mac mini setup</a><a href="../macbook-pro.html">Mac Work Book Pro</a><a href="../dev-env.html">Dev environment</a><a href="../articles.html">Articles</a></nav>
 <div class="hero">
-<div class="eyebrow"><a href="../mac-mini.html">Mac mini setup</a> / Storage / <b>40 Gb/s · Gen4 x4</b></div>
+<div class="eyebrow"><a href="../mac-mini.html">Mac mini setup</a> / Storage / <b>40 Gb/s · Gen3 x4</b></div>
 <h1>Media <em>Crucial P310 2 TB</em></h1>
-<p class="lede">The streaming library. A Crucial P310 2 TB NVMe drive in a fanless Mokin USB4 enclosure, behind the Wavlink dock.</p>
-<div class="path" aria-label="Signal path from the Mac mini"><a class="hop" href="../mac-mini.html"><b>Mac mini M6</b><span>Mac18,5</span></a><div class="wire b-tb"><span>40 Gb/s · R2</span><i></i></div><a class="hop" href="wavlink-dock.html"><b>Wavlink dock</b><span>WL-UTD58</span></a><div class="wire b-tb"><span>40 Gb/s USB4</span><i></i></div><div class="hop"><b>Mokin enclosure</b><span>ASMedia 246x</span></div><div class="wire b-tb"><span>PCIe Gen4 x4</span><i></i></div><div class="hop me"><b>Crucial P310 2 TB</b><span>volume Media</span></div></div>
-<div class="stats"><div class="stat"><b>3,816<small>MB/s</small></b><span>read, alone</span></div><div class="stat"><b>2,972<small>MB/s</small></b><span>write, alone</span></div><div class="stat"><b>934<small>GB</small></b><span>used of 2 TB</span></div><div class="stat"><b>51<small>°C</small></b><span>idle</span></div></div>
+<p class="lede">The streaming library. A Crucial P310 2 TB NVMe drive in an ACASIS TBU405Pro enclosure with a fan, behind the Wavlink dock. It moved there from a fanless Mokin USB4 enclosure on December 12, after reaching 77 °C the night before.</p>
+<div class="path" aria-label="Signal path from the Mac mini"><a class="hop" href="../mac-mini.html"><b>Mac mini M6</b><span>Mac18,5</span></a><div class="wire b-tb"><span>40 Gb/s · R2</span><i></i></div><a class="hop" href="wavlink-dock.html"><b>Wavlink dock</b><span>WL-UTD58</span></a><div class="wire b-tb"><span>40 Gb/s</span><i></i></div><div class="hop"><b>ACASIS enclosure</b><span>TBU405Pro, with a fan</span></div><div class="wire b-tb"><span>PCIe Gen3 x4</span><i></i></div><div class="hop me"><b>Crucial P310 2 TB</b><span>volume Media</span></div></div>
+<div class="stats"><div class="stat"><b>3,162<small>MB/s</small></b><span>read, alone</span></div><div class="stat"><b>2,534<small>MB/s</small></b><span>write, alone</span></div><div class="stat"><b>934<small>GB</small></b><span>used of 2 TB</span></div><div class="stat"><b>30<small>°C</small></b><span>idle</span></div></div>
 </div></div></div>
 <div class="wrap"><main>
 <section><h2>The drive and its enclosure</h2>
 <div class="scroll"><table class="spec"><tbody>
 <tr><td>Drive</td><td>Crucial P310 2 TB <span class="mono">(CT2000P310SSD8)</span>, QLC flash, firmware VACR011</td></tr>
-<tr><td>Drive link</td><td>PCIe Gen4, 4 lanes, 16 GT/s</td></tr>
-<tr><td>Enclosure</td><td>Mokin USB4 enclosure, fanless</td></tr>
-<tr><td>Enclosure chip</td><td>ASMedia 246x <span class="mono">(device 0x2463)</span>, firmware 4b.29</td></tr>
-<tr><td>Enclosure link</td><td>40 Gb/s USB4, on a Wavlink Thunderbolt port</td></tr>
+<tr><td>Drive link</td><td>PCIe Gen3, 4 lanes, 8 GT/s, the ACASIS limit (Gen4 in the Mokin)</td></tr>
+<tr><td>Enclosure</td><td>ACASIS TBU405Pro, with a fan, since December 12. Before that a fanless Mokin USB4 enclosure (ASMedia 246x, firmware 4b.29), now a spare.</td></tr>
+<tr><td>Enclosure link</td><td>40 Gb/s, on the Wavlink Thunderbolt port the Mokin used</td></tr>
 <tr><td>Volume</td><td>Media (APFS), formerly EXTERNAL-2TB. 934 GB used, 1.07 TB free.</td></tr>
 <tr><td>Job</td><td>Source for Plex and Apple TV streaming. A 4K remux needs about 12 MB/s.</td></tr>
 </tbody></table></div>
 </section>
 <section><h2>Measured speed</h2>
-<div class="bars"><div class="bar b-tb"><div class="lab">Direct on the mini<small>Nov 6, 4 GB</small></div><div class="t w"><i style="width:68.5%"></i><span>3,210 <em>MB/s write</em></span></div><div class="t r"><i style="width:82.0%"></i><span>3,845 <em>MB/s read</em></span></div></div>
-<div class="bar b-tb"><div class="lab">Behind the dock<small>Nov 23, 8 GB, alone</small></div><div class="t w"><i style="width:63.4%"></i><span>2,972 <em>MB/s write</em></span></div><div class="t r"><i style="width:81.4%"></i><span>3,816 <em>MB/s read</em></span></div></div>
+<div class="bars"><div class="bar b-tb"><div class="lab">ACASIS, behind the dock<small>Dec 12, 8 GB, alone</small></div><div class="t w"><i style="width:54.0%"></i><span>2,534 <em>MB/s write</em></span></div><div class="t r"><i style="width:67.4%"></i><span>3,162 <em>MB/s read</em></span></div></div>
+<div class="bar b-tb"><div class="lab">Mokin, direct on the mini<small>Nov 6, 4 GB</small></div><div class="t w"><i style="width:68.5%"></i><span>3,210 <em>MB/s write</em></span></div><div class="t r"><i style="width:82.0%"></i><span>3,845 <em>MB/s read</em></span></div></div>
+<div class="bar b-tb"><div class="lab">Mokin, behind the dock<small>Nov 23, 8 GB, alone</small></div><div class="t w"><i style="width:63.4%"></i><span>2,972 <em>MB/s write</em></span></div><div class="t r"><i style="width:81.4%"></i><span>3,816 <em>MB/s read</em></span></div></div>
 <div class="bar b-tb"><div class="lab">Behind the dock<small>Nov 23, DATA busy too</small></div><div class="t w"><i style="width:38.1%"></i><span>1,788 <em>MB/s write</em></span></div><div class="t r"><i style="width:42.8%"></i><span>2,008 <em>MB/s read</em></span></div></div>
 <div class="bar b-tb"><div class="lab">With the main display on the dock<small>Nov 22 trial, alone</small></div><div class="t w"><i style="width:31.6%"></i><span>1,481 <em>MB/s write</em></span></div><div class="t r"><i style="width:76.9%"></i><span>3,608 <em>MB/s read</em></span></div></div>
 <div class="bar b-tb"><div class="lab">Sustained write<small>after the cache fills</small></div><div class="t w"><i style="width:19.2%"></i><span>900 <em>MB/s write</em></span></div></div></div>
-<p class="note-t">fio with direct I/O. Random 4k at queue depth 32 (70% read): 55k read and 23k write operations per second with the drive cool (November 22).</p>
+<p class="note-t">fio with direct I/O, median of three. In the ACASIS on December 12: random 4k reads at 108k operations per second at queue depth 32 and 9.9k at queue depth 1. In the Mokin, random 4k at queue depth 32 (70% read): 55k read and 23k write operations per second with the drive cool (November 22).</p>
+<p>The ACASIS reaches the drive at PCIe Gen3, so it reads about 17% slower and writes about 15% slower than in the Mokin. Streaming needs about 12 MB/s per 4K remux, so that loss doesn't matter here.</p>
 <p>Short writes land in a fast cache at about 3 GB/s. Once the cache fills, writes settle near 0.9 GB/s, which is the limit of QLC flash. Reads are not affected. During the November 22 trial, with the main display on the dock, writes arrived at no more than about 1.5 GB/s.</p>
 </section>
 <section><h2>Heat</h2>
-<p>The enclosure has no fan. The drive sits at 43 to 55 °C in normal use. It reached 70 °C after about 400 GB of nonstop writes, and 77 °C in a stress test that pushed about 560 GB of I/O in 8 minutes. It never throttled. In the November 23 load test it went from 55 to 61 °C. A longer retest on November 22 peaked at 77 °C, with no errors or drops. The critical limit is 85 °C. A heatsink or some airflow would help on very long runs.</p>
+<p>The drive reached 77 °C again on the night of December 11 in the fanless Mokin, so on December 12 it moved to the ACASIS, which has a fan. There it sat at 30 °C idle and went from 31 to 34 °C in the speed test. That run was short, so it is not a long-write test.</p><p>In the Mokin, which has no fan, the drive sat at 43 to 55 °C in normal use. It reached 70 °C after about 400 GB of nonstop writes, and 77 °C in a stress test that pushed about 560 GB of I/O in 8 minutes. It never throttled. In the November 23 load test it went from 55 to 61 °C. A longer retest on November 22 peaked at 77 °C, with no errors or drops. The critical limit is 85 °C. A heatsink or some airflow would help on very long runs.</p>
 </section>
 <section><h2>Health</h2>
 <div class="scroll"><table class="spec"><tbody>
 <tr><td>Wear</td><td>0% used, 100% spare</td></tr>
-<tr><td>Written / read</td><td>7.26 TB / 11.9 TB</td></tr>
-<tr><td>Power-on time</td><td>1,151 hours, 116 power cycles</td></tr>
-<tr><td>Unsafe shutdowns</td><td>56</td></tr>
+<tr><td>Written</td><td>8.16 TB</td></tr>
+<tr><td>Unsafe shutdowns</td><td>59</td></tr>
 <tr><td>Media errors</td><td>0</td></tr>
 </tbody></table></div>
-<p class="note-t">From smartctl, November 23, 2026 (SMART status passed). It was pulled while mounted during the November 22 swap, and verified clean afterwards. Most of the unsafe shutdowns come from unplugging without ejecting during the October troubleshooting. Eject first.</p>
+<p class="note-t">From smartctl, December 12, 2026. On November 23: 7.26 TB written, 11.9 TB read, 1,151 hours, 56 unsafe shutdowns, SMART status passed. It was pulled while mounted during the November 22 swap, and verified clean afterwards. Most of the unsafe shutdowns come from unplugging without ejecting during the October troubleshooting. Eject first.</p>
 </section>
 <p class="note-t">Read from system_profiler, smartctl and fio on the Mac mini. Checked November 23, 2026.</p>
 <div class="pager"><a href="wavlink-dock.html">&larr; Wavlink WL-UTD58</a><a href="../mac-mini.html">All devices</a><a href="data.html">DATA &rarr;</a></div>
