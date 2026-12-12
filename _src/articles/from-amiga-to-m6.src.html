@@ -390,7 +390,10 @@ footer .wrap { padding-block: 0 40px; color: var(--muted); font-size: 0.82rem; }
           <tr><td><b>Realtek 8125</b> <span class="tag">confirmed</span></td><td class="mono">PCI 10ec:8125, 2.5GbE</td><td>Ethernet, connected to the M6 over PCIe (Mac mini only)</td></tr>
           <tr><td><b>USB-C port managers ×3</b> <span class="tag">confirmed</span></td><td class="mono">AppleHPM ×3</td><td>One per Thunderbolt port: negotiates power and switches the port between Thunderbolt, USB and DisplayPort</td></tr>
           <tr><td><b>NAND flash</b> <span class="tag">confirmed</span></td><td class="mono">APPLE SSD AP0512Z</td><td>Raw storage. It doesn't appear as its own PCIe device because its controller is inside the M6.</td></tr>
-          <tr><td><b>Audio and power</b> <span class="tag warn">not checked</span></td><td></td><td>Audio codec and power-management chips</td></tr>
+          <tr><td><b>Cirrus Logic CS42L84</b> <span class="tag">confirmed</span></td><td class="mono">cs42l84 · AppleCS42L84Audio</td><td>Audio codec for the headphone jack, output and microphone input, on I2C for control and I2S for audio</td></tr>
+          <tr><td><b>Speaker amp</b> <span class="tag">confirmed</span></td><td class="mono">sn012776 · AppleSN012776Amp</td><td>Drives the built-in speaker. The SN prefix marks a Texas Instruments part; this number isn't in TI's public catalog.</td></tr>
+          <tr><td><b>Power-management chips ×3</b> <span class="tag">confirmed</span></td><td class="mono">pmu-main "woodcote", pmu-aux "club", "mosquito" · AppleDialogSPMIPMU</td><td>Make the M6's supply voltages and run the real-time clock, on the SPMI bus. Apple's codenames; the driver name goes back to Dialog Semiconductor, whose PMIC team Apple bought in 2018. The part numbers aren't reported.</td></tr>
+          <tr><td><b>System Management Controller</b> <span class="tag">confirmed</span></td><td class="mono">smc · AppleSMCPMU</td><td>Fans, temperature and power sensors, sleep and wake. It runs inside the M6 rather than as a separate chip.</td></tr>
         </tbody>
       </table>
     </div>
