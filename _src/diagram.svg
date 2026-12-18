@@ -1,5 +1,5 @@
 <svg viewBox="0 0 1160 845" role="img" aria-labelledby="dgT">
-        <title id="dgT">Port map: the Mac mini drives both displays, the home network, both Time Machine drives on its two front USB-C ports, and the Wavlink dock, which carries two NVMe SSDs, the Scratch Disk, a USB storage device, a LAN adapter, a Blu-ray burner and an iPad mini or iPhone on its front 30W port.</title>
+        <title id="dgT">Port map: the Mac mini drives both displays, the home network, SSD BACKUP and the Scratch Disk on its two front USB-C ports, and the Wavlink dock, which carries two NVMe SSDs, the 8TB mirror drive on its front 30W port, a LAN adapter and a Blu-ray burner.</title>
 
         <!-- links -->
         <line x1="97" y1="260" x2="97" y2="148" class="ln l-dp"/>
@@ -25,25 +25,21 @@
         <line x1="185" y1="480" x2="185" y2="690" class="ln l-u10"/>
         <line x1="97" y1="690" x2="272" y2="690" class="ln l-u10"/>
         <line x1="97" y1="690" x2="97" y2="715" class="ln l-u10"/>
-        <line x1="272" y1="690" x2="272" y2="715" class="ln l-u5"/>
+        <line x1="272" y1="690" x2="272" y2="715" class="ln l-u10"/>
         <text x="105" y="708" class="lbl c-u10">10 Gb/s</text>
-        <text x="280" y="708" class="lbl c-u5">5 Gb/s</text>
+        <text x="280" y="708" class="lbl c-u10">10 Gb/s</text>
 
         <line x1="638" y1="181" x2="760" y2="181" class="ln l-tb"/>
         <text x="699" y="172" class="lbl c-tb" text-anchor="middle">40 Gb/s</text>
         <line x1="638" y1="257" x2="760" y2="257" class="ln l-tb"/>
         <text x="699" y="248" class="lbl c-tb" text-anchor="middle">40 Gb/s</text>
-        <line x1="638" y1="333" x2="760" y2="333" class="ln l-u10"/>
-        <text x="699" y="324" class="lbl c-u10" text-anchor="middle">10 Gb/s</text>
+        <line x1="638" y1="333" x2="760" y2="333" class="ln l-u5"/>
+        <text x="699" y="324" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
         <text x="699" y="352" class="lbl2" text-anchor="middle">front 30W</text>
-        <line x1="638" y1="509" x2="760" y2="509" class="ln l-u10"/>
-        <text x="699" y="500" class="lbl c-u10" text-anchor="middle">10 Gb/s</text>
-        <line x1="638" y1="585" x2="760" y2="585" class="ln l-u5"/>
-        <text x="699" y="576" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
-        <line x1="638" y1="661" x2="760" y2="661" class="ln l-u5"/>
-        <text x="699" y="652" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
-        <line x1="638" y1="737" x2="760" y2="737" class="ln l-u2"/>
-        <text x="699" y="728" class="lbl c-u2" text-anchor="middle">480 Mb/s</text>
+        <line x1="638" y1="509" x2="760" y2="509" class="ln l-u5"/>
+        <text x="699" y="500" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
+        <line x1="638" y1="585" x2="760" y2="585" class="ln l-u2"/>
+        <text x="699" y="576" class="lbl c-u2" text-anchor="middle">480 Mb/s</text>
 
         <!-- top: left display on R1, main (right) display on R4 -->
         <rect x="15" y="30" width="165" height="118" rx="8" class="node"/>
@@ -87,7 +83,7 @@
         <text x="203" y="624" class="t2">MX Keys S keyboard</text>
         <text x="203" y="642" class="t2">MX Anywhere 3S mouse</text>
 
-        <!-- front usb-c drive -->
+        <!-- front usb-c drives -->
         <rect x="15" y="715" width="165" height="106" rx="8" class="node"/>
         <text x="28" y="741" class="t1">SSD BACKUP</text>
         <text x="28" y="761" class="t2">WD Green SN350 2TB</text>
@@ -95,10 +91,10 @@
         <text x="28" y="805" class="tm">Time Machine · RTL9210</text>
 
         <rect x="190" y="715" width="165" height="106" rx="8" class="node"/>
-        <text x="203" y="741" class="t1">Backup</text>
-        <text x="203" y="761" class="t2">WD Elements 4TB HDD</text>
-        <text x="203" y="779" class="t2">Time Machine</text>
-        <text x="203" y="805" class="tm">moved off the dock</text>
+        <text x="203" y="741" class="t1">Scratch Disk</text>
+        <text x="203" y="761" class="t2">KingSpec 512GB NVMe</text>
+        <text x="203" y="779" class="t2">UGREEN enclosure</text>
+        <text x="203" y="805" class="tm">Claude temp · RTL9210</text>
 
         <!-- wavlink -->
         <rect x="430" y="40" width="230" height="750" rx="14" class="node dock"/>
@@ -113,14 +109,14 @@
         <text x="460" y="214" class="t2">(TB5 ports, host is TB4)</text>
         <text x="460" y="240" class="t2">Media and DATA, both on</text>
         <text x="460" y="258" class="t2">dock power, no video</text>
-        <text x="460" y="290" class="t2">Front 30W port: iPad mini</text>
-        <text x="460" y="308" class="t2">or iPhone, 30W charge + sync</text>
+        <text x="460" y="290" class="t2">Front 30W port: the 8TB</text>
+        <text x="460" y="308" class="t2">mirror drive, bus-powered</text>
 
         <rect x="446" y="470" width="192" height="300" rx="8" class="sub"/>
         <text x="460" y="496" class="t1">USB hub · 10 Gb/s</text>
         <text x="460" y="530" class="tm">Intel 8087:5787</text>
         <text x="460" y="546" class="tm">+ Parade hubs</text>
-        <text x="460" y="616" class="t2">Shared by these four</text>
+        <text x="460" y="616" class="t2">Shared by these two</text>
         <text x="460" y="634" class="t2">on one 10 Gb/s link</text>
 
         <!-- right column: thunderbolt -->
@@ -133,23 +129,16 @@
         <text x="774" y="272" class="t2">Working drive, VMs, encrypted · Mokin 246x · Gen4 x4</text>
 
         <rect x="760" y="302" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="328" class="t1">iPad mini / iPhone</text>
-        <text x="774" y="348" class="t2">30W PD charging (15V/2A) · USB 3 over USB4 · 80 Gb/s cable</text>
+        <text x="774" y="328" class="t1">Seagate One Touch 8TB · Mirror</text>
+        <text x="774" y="348" class="t2">Media, Home, DATA mirrors · nightly 03:30 · USB hard drive</text>
 
         <rect x="760" y="478" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="504" class="t1">Scratch Disk · KingSpec 512GB</text>
-        <text x="774" y="524" class="t2">Fanxiang USB enclosure, status screen, RTL9210 · on the Intel hub</text>
+        <text x="774" y="504" class="t1">Realtek 2.5G USB LAN</text>
+        <text x="774" y="524" class="t2">RTL8156 · en12 · not in use</text>
 
         <!-- right column: usb -->
         <rect x="760" y="554" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="580" class="t1">USB Storage · unidentified</text>
-        <text x="774" y="600" class="t2">Genesys 05e3:0764, likely a card reader · behind a Parade hub</text>
+        <text x="774" y="580" class="t1">Blu-ray burner · LG BU40N</text>
+        <text x="774" y="600" class="t2">HL-DT-ST BD-RE BU40N · "ASUS External Drive" bridge</text>
 
-        <rect x="760" y="630" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="656" class="t1">Realtek 2.5G USB LAN</text>
-        <text x="774" y="676" class="t2">RTL8156 · en12 · not in use</text>
-
-        <rect x="760" y="706" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="732" class="t1">Blu-ray burner · LG BU40N</text>
-        <text x="774" y="752" class="t2">HL-DT-ST BD-RE BU40N · "ASUS External Drive" bridge</text>
       </svg>

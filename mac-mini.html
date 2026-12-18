@@ -8,14 +8,14 @@
 <div class="mast"><div class="wrap">
 <nav><a class="brand" href="index.html">Willard Kramer</a><a href="index.html">About</a><a href="mac-mini.html" aria-current="page">Mac mini setup</a><a href="macbook-pro.html">Mac Work Book Pro</a><a href="dev-env.html">Dev environment</a><a href="articles.html">Articles</a></nav>
 <div class="hero">
-<div class="eyebrow">Checked November 23, 2026, updated December 2, 2026 · Mac18,5</div>
+<div class="eyebrow">Checked November 23, 2026, updated December 18, 2026 · Mac18,5</div>
 <h1>Mac mini <em>desk setup</em></h1>
 <p class="lede">My play toy: an Apple M6 Mac mini, what is plugged into it, the chip inside each device, and the speed every link actually runs at.</p>
-<div class="stats"><div class="stat"><b>40<small>Gb/s</small></b><span>dock uplink</span></div><div class="stat"><b>~4.0<small>GB/s</small></b><span>drives behind the dock, combined</span></div><div class="stat"><b>6<small>drives</small></b><span>10 TB in all</span></div><div class="stat"><b>180 + 180<small>Hz</small></b><span>two displays</span></div><div class="stat"><b>0<small>errors</small></b><span>in the Nov 23 drive tests</span></div></div>
+<div class="stats"><div class="stat"><b>40<small>Gb/s</small></b><span>dock uplink</span></div><div class="stat"><b>~4.0<small>GB/s</small></b><span>drives behind the dock, combined</span></div><div class="stat"><b>6<small>drives</small></b><span>14 TB in all</span></div><div class="stat"><b>180 + 180<small>Hz</small></b><span>two displays</span></div><div class="stat"><b>0<small>errors</small></b><span>in the Nov 23 drive tests</span></div></div>
 </div></div></div>
 <div class="wrap"><main>
 <section><h2>What is plugged into what</h2><figure class="wiring"><div class="dscroll"><svg viewBox="0 0 1160 845" role="img" aria-labelledby="dgT">
-        <title id="dgT">Port map: the Mac mini drives both displays, the home network, both Time Machine drives on its two front USB-C ports, and the Wavlink dock, which carries two NVMe SSDs, the Scratch Disk, a USB storage device, a LAN adapter, a Blu-ray burner and an iPad mini or iPhone on its front 30W port.</title>
+        <title id="dgT">Port map: the Mac mini drives both displays, the home network, SSD BACKUP and the Scratch Disk on its two front USB-C ports, and the Wavlink dock, which carries two NVMe SSDs, the 8TB mirror drive on its front 30W port, a LAN adapter and a Blu-ray burner.</title>
 
         <!-- links -->
         <line x1="97" y1="260" x2="97" y2="148" class="ln l-dp"/>
@@ -41,25 +41,21 @@
         <line x1="185" y1="480" x2="185" y2="690" class="ln l-u10"/>
         <line x1="97" y1="690" x2="272" y2="690" class="ln l-u10"/>
         <line x1="97" y1="690" x2="97" y2="715" class="ln l-u10"/>
-        <line x1="272" y1="690" x2="272" y2="715" class="ln l-u5"/>
+        <line x1="272" y1="690" x2="272" y2="715" class="ln l-u10"/>
         <text x="105" y="708" class="lbl c-u10">10 Gb/s</text>
-        <text x="280" y="708" class="lbl c-u5">5 Gb/s</text>
+        <text x="280" y="708" class="lbl c-u10">10 Gb/s</text>
 
         <line x1="638" y1="181" x2="760" y2="181" class="ln l-tb"/>
         <text x="699" y="172" class="lbl c-tb" text-anchor="middle">40 Gb/s</text>
         <line x1="638" y1="257" x2="760" y2="257" class="ln l-tb"/>
         <text x="699" y="248" class="lbl c-tb" text-anchor="middle">40 Gb/s</text>
-        <line x1="638" y1="333" x2="760" y2="333" class="ln l-u10"/>
-        <text x="699" y="324" class="lbl c-u10" text-anchor="middle">10 Gb/s</text>
+        <line x1="638" y1="333" x2="760" y2="333" class="ln l-u5"/>
+        <text x="699" y="324" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
         <text x="699" y="352" class="lbl2" text-anchor="middle">front 30W</text>
-        <line x1="638" y1="509" x2="760" y2="509" class="ln l-u10"/>
-        <text x="699" y="500" class="lbl c-u10" text-anchor="middle">10 Gb/s</text>
-        <line x1="638" y1="585" x2="760" y2="585" class="ln l-u5"/>
-        <text x="699" y="576" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
-        <line x1="638" y1="661" x2="760" y2="661" class="ln l-u5"/>
-        <text x="699" y="652" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
-        <line x1="638" y1="737" x2="760" y2="737" class="ln l-u2"/>
-        <text x="699" y="728" class="lbl c-u2" text-anchor="middle">480 Mb/s</text>
+        <line x1="638" y1="509" x2="760" y2="509" class="ln l-u5"/>
+        <text x="699" y="500" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
+        <line x1="638" y1="585" x2="760" y2="585" class="ln l-u2"/>
+        <text x="699" y="576" class="lbl c-u2" text-anchor="middle">480 Mb/s</text>
 
         <!-- top: left display on R1, main (right) display on R4 -->
         <rect x="15" y="30" width="165" height="118" rx="8" class="node"/>
@@ -103,7 +99,7 @@
         <text x="203" y="624" class="t2">MX Keys S keyboard</text>
         <text x="203" y="642" class="t2">MX Anywhere 3S mouse</text>
 
-        <!-- front usb-c drive -->
+        <!-- front usb-c drives -->
         <rect x="15" y="715" width="165" height="106" rx="8" class="node"/>
         <text x="28" y="741" class="t1">SSD BACKUP</text>
         <text x="28" y="761" class="t2">WD Green SN350 2TB</text>
@@ -111,10 +107,10 @@
         <text x="28" y="805" class="tm">Time Machine · RTL9210</text>
 
         <rect x="190" y="715" width="165" height="106" rx="8" class="node"/>
-        <text x="203" y="741" class="t1">Backup</text>
-        <text x="203" y="761" class="t2">WD Elements 4TB HDD</text>
-        <text x="203" y="779" class="t2">Time Machine</text>
-        <text x="203" y="805" class="tm">moved off the dock</text>
+        <text x="203" y="741" class="t1">Scratch Disk</text>
+        <text x="203" y="761" class="t2">KingSpec 512GB NVMe</text>
+        <text x="203" y="779" class="t2">UGREEN enclosure</text>
+        <text x="203" y="805" class="tm">Claude temp · RTL9210</text>
 
         <!-- wavlink -->
         <rect x="430" y="40" width="230" height="750" rx="14" class="node dock"/>
@@ -129,14 +125,14 @@
         <text x="460" y="214" class="t2">(TB5 ports, host is TB4)</text>
         <text x="460" y="240" class="t2">Media and DATA, both on</text>
         <text x="460" y="258" class="t2">dock power, no video</text>
-        <text x="460" y="290" class="t2">Front 30W port: iPad mini</text>
-        <text x="460" y="308" class="t2">or iPhone, 30W charge + sync</text>
+        <text x="460" y="290" class="t2">Front 30W port: the 8TB</text>
+        <text x="460" y="308" class="t2">mirror drive, bus-powered</text>
 
         <rect x="446" y="470" width="192" height="300" rx="8" class="sub"/>
         <text x="460" y="496" class="t1">USB hub · 10 Gb/s</text>
         <text x="460" y="530" class="tm">Intel 8087:5787</text>
         <text x="460" y="546" class="tm">+ Parade hubs</text>
-        <text x="460" y="616" class="t2">Shared by these four</text>
+        <text x="460" y="616" class="t2">Shared by these two</text>
         <text x="460" y="634" class="t2">on one 10 Gb/s link</text>
 
         <!-- right column: thunderbolt -->
@@ -149,29 +145,22 @@
         <text x="774" y="272" class="t2">Working drive, VMs, encrypted · Mokin 246x · Gen4 x4</text>
 
         <rect x="760" y="302" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="328" class="t1">iPad mini / iPhone</text>
-        <text x="774" y="348" class="t2">30W PD charging (15V/2A) · USB 3 over USB4 · 80 Gb/s cable</text>
+        <text x="774" y="328" class="t1">Seagate One Touch 8TB · Mirror</text>
+        <text x="774" y="348" class="t2">Media, Home, DATA mirrors · nightly 03:30 · USB hard drive</text>
 
         <rect x="760" y="478" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="504" class="t1">Scratch Disk · KingSpec 512GB</text>
-        <text x="774" y="524" class="t2">Fanxiang USB enclosure, status screen, RTL9210 · on the Intel hub</text>
+        <text x="774" y="504" class="t1">Realtek 2.5G USB LAN</text>
+        <text x="774" y="524" class="t2">RTL8156 · en12 · not in use</text>
 
         <!-- right column: usb -->
         <rect x="760" y="554" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="580" class="t1">USB Storage · unidentified</text>
-        <text x="774" y="600" class="t2">Genesys 05e3:0764, likely a card reader · behind a Parade hub</text>
+        <text x="774" y="580" class="t1">Blu-ray burner · LG BU40N</text>
+        <text x="774" y="600" class="t2">HL-DT-ST BD-RE BU40N · "ASUS External Drive" bridge</text>
 
-        <rect x="760" y="630" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="656" class="t1">Realtek 2.5G USB LAN</text>
-        <text x="774" y="676" class="t2">RTL8156 · en12 · not in use</text>
-
-        <rect x="760" y="706" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="732" class="t1">Blu-ray burner · LG BU40N</text>
-        <text x="774" y="752" class="t2">HL-DT-ST BD-RE BU40N · "ASUS External Drive" bridge</text>
-      <a href="devices/ktc-h24t7.html" class="b-dp" aria-label="KTC H24T7"><rect class="hit" x="190" y="30" width="165" height="118" rx="8"/></a><a href="devices/ktc-h24t7-hdmi.html" class="b-dp" aria-label="KTC H24T7 #2"><rect class="hit" x="15" y="30" width="165" height="118" rx="8"/></a><a href="devices/ssd-backup.html" class="b-usb" aria-label="SSD BACKUP"><rect class="hit" x="15" y="715" width="165" height="106" rx="8"/></a><a href="devices/wavlink-dock.html" class="b-tb" aria-label="Wavlink WL-UTD58"><rect class="hit" x="430" y="40" width="230" height="100" rx="8"/></a><a href="devices/media.html" class="b-tb" aria-label="Media"><rect class="hit" x="760" y="150" width="385" height="62" rx="8"/></a><a href="devices/data.html" class="b-tb" aria-label="DATA"><rect class="hit" x="760" y="226" width="385" height="62" rx="8"/></a><a href="devices/backup-hdd.html" class="b-usb5" aria-label="Backup"><rect class="hit" x="190" y="715" width="165" height="106" rx="8"/></a><a href="devices/scratch-disk.html" class="b-usb" aria-label="Scratch Disk"><rect class="hit" x="760" y="478" width="385" height="62" rx="8"/></a><a href="devices/lan-adapter.html" class="b-net" aria-label="Realtek 2.5G LAN"><rect class="hit" x="760" y="630" width="385" height="62" rx="8"/></a><a href="devices/blu-ray.html" class="b-usb2" aria-label="Blu-ray burner"><rect class="hit" x="760" y="706" width="385" height="62" rx="8"/></a><a href="devices/home-network.html" class="b-net" aria-label="Home network"><rect class="hit" x="15" y="560" width="165" height="110" rx="8"/></a></svg>
+      <a href="devices/ktc-h24t7.html" class="b-dp" aria-label="KTC H24T7"><rect class="hit" x="190" y="30" width="165" height="118" rx="8"/></a><a href="devices/ktc-h24t7-hdmi.html" class="b-dp" aria-label="KTC H24T7 #2"><rect class="hit" x="15" y="30" width="165" height="118" rx="8"/></a><a href="devices/ssd-backup.html" class="b-usb" aria-label="SSD BACKUP"><rect class="hit" x="15" y="715" width="165" height="106" rx="8"/></a><a href="devices/mirror-drive.html" class="b-usb5" aria-label="Mirror drive"><rect class="hit" x="760" y="302" width="385" height="62" rx="8"/></a><a href="devices/wavlink-dock.html" class="b-tb" aria-label="Wavlink WL-UTD58"><rect class="hit" x="430" y="40" width="230" height="100" rx="8"/></a><a href="devices/media.html" class="b-tb" aria-label="Media"><rect class="hit" x="760" y="150" width="385" height="62" rx="8"/></a><a href="devices/data.html" class="b-tb" aria-label="DATA"><rect class="hit" x="760" y="226" width="385" height="62" rx="8"/></a><a href="devices/scratch-disk.html" class="b-usb" aria-label="Scratch Disk"><rect class="hit" x="190" y="715" width="165" height="106" rx="8"/></a><a href="devices/lan-adapter.html" class="b-net" aria-label="Realtek 2.5G LAN"><rect class="hit" x="760" y="478" width="385" height="62" rx="8"/></a><a href="devices/blu-ray.html" class="b-usb2" aria-label="Blu-ray burner"><rect class="hit" x="760" y="554" width="385" height="62" rx="8"/></a><a href="devices/home-network.html" class="b-net" aria-label="Home network"><rect class="hit" x="15" y="560" width="165" height="110" rx="8"/></a></svg>
 </div><figcaption><span class="key b-tb"><i></i>Thunderbolt / USB4 40 Gb/s</span><span class="key b-dp"><i></i>DisplayPort</span><span class="key b-usb"><i></i>USB 10 Gb/s</span><span class="key b-usb5"><i></i>USB 5 Gb/s</span><span class="key b-usb2"><i></i>USB 2</span><span class="key b-net"><i></i>Ethernet</span><span>R1, R2 and R4 are the numbers macOS gives the mini's Thunderbolt ports. Select a device to open its page.</span></figcaption></figure></section>
-<section><h2>The devices</h2><p class="note-t">Each one has its own page: what it is, the chip inside, the path its signal takes from the mini, and what it measured.</p><div class="grp">Dock</div><div class="grid"><a class="card b-tb" href="devices/wavlink-dock.html"><span class="spd">40 Gb/s uplink</span><b>Wavlink WL-UTD58</b><span>Self-powered Thunderbolt 5 dock. Carries three SSDs, a LAN adapter, a USB storage device and the Blu-ray burner on one cable.</span><span class="go">Details &rarr;</span></a></div>
-<div class="grp">Storage</div><div class="grid"><a class="card b-tb" href="devices/media.html"><span class="spd">40 Gb/s · Gen3 x4</span><b>Media</b><span>Crucial P310 2 TB in an ACASIS enclosure with a fan. The Plex and Apple TV streaming source.</span><span class="go">Details &rarr;</span></a><a class="card b-tb" href="devices/data.html"><span class="spd">40 Gb/s · Gen4 x4</span><b>DATA</b><span>Samsung 990 PRO 1 TB in a fanless Mokin USB4 enclosure. The fastest drive here for small random work.</span><span class="go">Details &rarr;</span></a><a class="card b-usb" href="devices/ssd-backup.html"><span class="spd">10 Gb/s USB</span><b>SSD BACKUP</b><span>WD Green SN350 2 TB in a Fanxiang USB enclosure with a status screen, on the mini's front port. Time Machine copy of Media.</span><span class="go">Details &rarr;</span></a><a class="card b-usb5" href="devices/backup-hdd.html"><span class="spd">5 Gb/s USB</span><b>Backup</b><span>WD Elements 4 TB hard drive on the mini's front port. The main Time Machine disk.</span><span class="go">Details &rarr;</span></a><a class="card b-usb" href="devices/scratch-disk.html"><span class="spd">10 Gb/s USB</span><b>Scratch Disk</b><span>KingSpec 512 GB NVMe in a Fanxiang USB enclosure on the dock. Claude's working space: 976 MB/s write, 900 read.</span><span class="go">Details &rarr;</span></a></div>
+<section><h2>The devices</h2><p class="note-t">Each one has its own page: what it is, the chip inside, the path its signal takes from the mini, and what it measured.</p><div class="grp">Dock</div><div class="grid"><a class="card b-tb" href="devices/wavlink-dock.html"><span class="spd">40 Gb/s uplink</span><b>Wavlink WL-UTD58</b><span>Self-powered Thunderbolt 5 dock. Carries both NVMe drives, the 8 TB mirror drive, a LAN adapter and the Blu-ray burner on one cable.</span><span class="go">Details &rarr;</span></a></div>
+<div class="grp">Storage</div><div class="grid"><a class="card b-tb" href="devices/media.html"><span class="spd">40 Gb/s · Gen3 x4</span><b>Media</b><span>Crucial P310 2 TB in an ACASIS enclosure with a fan. The Plex and Apple TV streaming source.</span><span class="go">Details &rarr;</span></a><a class="card b-tb" href="devices/data.html"><span class="spd">40 Gb/s · Gen4 x4</span><b>DATA</b><span>Samsung 990 PRO 1 TB in a fanless Mokin USB4 enclosure. The fastest drive here for small random work.</span><span class="go">Details &rarr;</span></a><a class="card b-usb" href="devices/ssd-backup.html"><span class="spd">10 Gb/s USB</span><b>SSD BACKUP</b><span>WD Green SN350 2 TB in a Fanxiang USB enclosure with a status screen, on the mini's front port. The only Time Machine disk, internal drive only.</span><span class="go">Details &rarr;</span></a><a class="card b-usb5" href="devices/mirror-drive.html"><span class="spd">5 Gb/s USB</span><b>Mirror drive</b><span>Seagate One Touch 8 TB hard drive on the dock's front 30 W port. Nightly copies of Media, the home folder and DATA.</span><span class="go">Details &rarr;</span></a><a class="card b-usb5" href="devices/backup-hdd.html"><span class="spd">Archive · unplugged</span><b>Backup</b><span>WD Elements 4 TB hard drive. Retired from Time Machine on December 18 and kept unplugged, with its history from September 26.</span><span class="go">Details &rarr;</span></a><a class="card b-usb" href="devices/scratch-disk.html"><span class="spd">10 Gb/s USB</span><b>Scratch Disk</b><span>KingSpec 512 GB NVMe in a UGREEN USB enclosure on the mini's front port. Claude's working space: 1,025 MB/s write, 957 read.</span><span class="go">Details &rarr;</span></a></div>
 <div class="grp">Displays</div><div class="grid"><a class="card b-dp" href="devices/ktc-h24t7.html"><span class="spd">DisplayPort · 180 Hz</span><b>KTC H24T7</b><span>24-inch 1440p Fast IPS at 180 Hz with VRR, on DisplayPort straight from the mini.</span><span class="go">Details &rarr;</span></a><a class="card b-dp" href="devices/ktc-h24t7-hdmi.html"><span class="spd">DisplayPort · 180 Hz</span><b>KTC H24T7 #2</b><span>A second 24-inch 1440p KTC, at 180 Hz with VRR on DisplayPort from the mini's port R1.</span><span class="go">Details &rarr;</span></a><a class="card b-hdmi" href="devices/dell-s2425hs.html"><span class="spd">Not connected</span><b>Dell S2425HS</b><span>24-inch 1080p IPS at 100 Hz. Unplugged from the mini on November 15, 2026, replaced by a second KTC.</span><span class="go">Details &rarr;</span></a></div>
 <div class="grp">Network</div><div class="grid"><a class="card b-net" href="devices/home-network.html"><span class="spd">2.5 Gb/s Ethernet</span><b>Home network</b><span>The mini's built-in 2.5 Gb Ethernet into an ACASIS 2.5 Gb switch. 2.30 Gb/s down and 2.31 Gb/s up in the last test.</span><span class="go">Details &rarr;</span></a></div>
 <div class="grp">Other</div><div class="grid"><a class="card b-net" href="devices/lan-adapter.html"><span class="spd">5 Gb/s USB · idle</span><b>Realtek 2.5G LAN</b><span>Realtek RTL8156 2.5 Gb Ethernet on the dock's USB hub. Present but not in use.</span><span class="go">Details &rarr;</span></a><a class="card b-usb2" href="devices/blu-ray.html"><span class="spd">480 Mb/s USB 2</span><b>Blu-ray burner</b><span>ASUS SBW-06D2X-U slim Blu-ray burner with an LG BU40N inside, on the dock's USB 2 side. Rips UHD discs.</span><span class="go">Details &rarr;</span></a></div>
@@ -180,41 +169,39 @@
 <div class="scroll"><table class="spec"><tbody>
 <tr><td>Model</td><td>Mac mini (Mac18,5), 2026</td></tr>
 <tr><td>Chip</td><td>Apple M6: 12-core CPU (2 Super, 4 Performance, 6 Efficiency), 12-core GPU</td></tr>
-<tr><td>Memory and storage</td><td>16 GB, 512 GB internal SSD (283 GB used)</td></tr>
+<tr><td>Memory and storage</td><td>16 GB, 512 GB internal SSD (236 GB used)</td></tr>
 <tr><td>Software</td><td>macOS 27.2.1</td></tr>
 <tr><td>Back ports</td><td>3 Thunderbolt 4 (R1 second monitor, R4 main monitor, R2 dock), HDMI (free), 2.5 Gb Ethernet</td></tr>
-<tr><td>Front ports</td><td>2 USB-C at 10 Gb/s (SSD BACKUP and the Backup hard drive), headphone jack</td></tr>
+<tr><td>Front ports</td><td>2 USB-C at 10 Gb/s (SSD BACKUP and the Scratch Disk), headphone jack</td></tr>
 <tr><td>Wireless</td><td>Wi-Fi 7, Bluetooth 6. MX Keys S keyboard and MX Anywhere 3S mouse over Bluetooth.</td></tr>
 </tbody></table></div>
 </section>
 <section><h2>Every link, against its maximum</h2>
-<p class="note-t">The most each port allows, next to what macOS reports as negotiated on November 23, with the USB devices re-read November 30 and the Scratch Disk December 2 (the iPad, last seen November 14). Every link negotiates its maximum.</p>
+<p class="note-t">The most each port allows, next to what macOS reports as negotiated on November 23, with the USB devices re-read December 18. Every link negotiates its maximum.</p>
 <div class="scroll"><table class=""><thead><tr><th>Connection</th><th>Chip</th><th>Port maximum</th><th>Negotiated</th><th></th></tr></thead><tbody>
 <tr><td>Mac mini → <a href="devices/wavlink-dock.html">Wavlink dock</a><br><span class="sub">Thunderbolt port R2</span></td><td>Wavlink TB5 controller</td><td>40 Gb/s (TB4 host)</td><td>40 Gb/s, USB4 v2 mode</td><td><span class="okk">✓ max</span></td></tr>
 <tr><td>Mac mini → <a href="devices/ktc-h24t7-hdmi.html">KTC H24T7 #2</a><br><span class="sub">Left. Port R1, USB-C to DP cable</span></td><td>DP alt mode</td><td>DP 4 lanes, HBR3</td><td>4 lanes, top rate, no compression · 180 Hz, VRR</td><td><span class="okk">✓ max</span></td></tr>
 <tr><td>Mac mini → <a href="devices/ktc-h24t7.html">KTC H24T7</a><br><span class="sub">Main, right. Port R4, USB-C to DP cable</span></td><td>DP alt mode</td><td>DP 4 lanes, HBR3</td><td>4 lanes, top rate, no compression · 180 Hz, VRR</td><td><span class="okk">✓ max</span></td></tr>
 <tr><td>Mac mini → <a href="devices/ssd-backup.html">SSD BACKUP</a><br><span class="sub">Front USB-C, Fanxiang enclosure</span></td><td>Realtek RTL9210</td><td>10 Gb/s</td><td>10 Gb/s</td><td><span class="okk">✓ max</span></td></tr>
-<tr><td>Mac mini → <a href="devices/backup-hdd.html">Backup</a> · WD Elements<br><span class="sub">Second front USB-C</span></td><td>WD USB bridge</td><td>5 Gb/s</td><td>5 Gb/s</td><td><span class="okk">✓ max</span></td></tr>
+<tr><td>Mac mini → <a href="devices/scratch-disk.html">Scratch Disk</a><br><span class="sub">Second front USB-C, UGREEN enclosure, since December 17</span></td><td>Realtek RTL9210</td><td>10 Gb/s</td><td>10 Gb/s</td><td><span class="okk">✓ max</span></td></tr>
 <tr><td>Wavlink → Media's ACASIS enclosure<br><span class="sub">Since December 12, on the port the Mokin used</span></td><td>ACASIS TBU405Pro</td><td>40 Gb/s</td><td>40 Gb/s</td><td><span class="okk">✓ max</span></td></tr>
 <tr><td>↳ <a href="devices/media.html">Media</a> · Crucial P310</td><td>Crucial P310 (QLC)</td><td>PCIe Gen3 x4 (enclosure)</td><td>Gen3 x4, 8 GT/s</td><td><span class="okk">✓ max</span></td></tr>
 <tr><td>Wavlink → DATA's Mokin enclosure</td><td>ASMedia 246x</td><td>40 Gb/s</td><td>40 Gb/s USB4</td><td><span class="okk">✓ max</span></td></tr>
 <tr><td>↳ <a href="devices/data.html">DATA</a> · Samsung 990 PRO<br><span class="sub">FileVault-encrypted since December 11</span></td><td>Samsung 990 PRO</td><td>PCIe Gen4 x4</td><td>Gen4 x4, 16 GT/s</td><td><span class="okk">✓ max</span></td></tr>
-<tr><td>Wavlink → iPad mini<br><span class="sub">Front 30 W port, 80 Gb/s cable, also used for the iPhone</span></td><td>Apple iPad mini</td><td>10 Gb/s (iPad USB 3)</td><td>10 Gb/s, over USB4</td><td><span class="okk">✓ max</span></td></tr>
-<tr><td>↳ iPad mini charging</td><td>USB-C PD</td><td>30 W</td><td>15 V / 2 A = 30 W</td><td><span class="okk">✓ max</span></td></tr>
-<tr><td>Wavlink → <a href="devices/scratch-disk.html">Scratch Disk</a><br><span class="sub">Fanxiang enclosure, port straight on the Intel hub</span></td><td>Realtek RTL9210</td><td>10 Gb/s</td><td>10 Gb/s</td><td><span class="okk">✓ max</span></td></tr>
-<tr><td>Wavlink → USB storage device<br><span class="sub">Unidentified, likely a card reader</span></td><td>Genesys 05e3:0764</td><td>5 Gb/s</td><td>5 Gb/s</td><td><span class="okk">✓ max</span></td></tr>
+<tr><td>Wavlink → <a href="devices/mirror-drive.html">Mirror drive</a> · Seagate One Touch 8 TB<br><span class="sub">Front 30 W port, straight on the Intel hub, bus-powered, since December 18</span></td><td>Seagate 0bc2:20ae</td><td>5 Gb/s (drive)</td><td>5 Gb/s</td><td><span class="okk">✓ max</span></td></tr>
 <tr><td>Wavlink → <a href="devices/lan-adapter.html">2.5G LAN adapter</a></td><td>Realtek RTL8156</td><td>5 Gb/s</td><td>5 Gb/s</td><td><span class="okk">✓ max</span></td></tr>
 <tr><td>Wavlink → <a href="devices/blu-ray.html">Blu-ray burner</a> · LG BU40N</td><td>ASUS External Drive bridge</td><td>USB 2</td><td>480 Mb/s</td><td><span class="okk">✓ max</span></td></tr>
 <tr><td>Mac mini → <a href="devices/home-network.html">home network</a><br><span class="sub">en0, into the ACASIS 2.5GbE switch</span></td><td>Built-in 2.5GbE</td><td>2.5 Gb/s</td><td>2500Base-T full duplex</td><td><span class="okk">✓ max</span></td></tr>
 </tbody></table></div>
 </section>
 <section><h2>Drive speeds</h2>
-<p class="note-t">fio, 8 GB direct I/O. DATA and Media are the median of three runs: DATA encrypted on December 11, Media in the ACASIS on December 12. The both-at-once runs are from November 23, with Media still in the Mokin. The internal SSD and SSD BACKUP were last tested November 20, on the same layout; the Scratch Disk on December 2.</p>
+<p class="note-t">fio, 8 GB direct I/O. DATA and Media are the median of three runs: DATA encrypted on December 11, Media in the ACASIS on December 12. The both-at-once runs are from November 23, with Media still in the Mokin. The internal SSD and SSD BACKUP were last tested November 20, on the same layout; the Scratch Disk on December 17, on the mini's front port; the mirror drive on December 18.</p>
 <div class="bars"><div class="bar b-usb2"><div class="lab">Internal SSD<small>alone, Nov 20</small></div><div class="t w"><i style="width:63.6%"></i><span>5,781 <em>MB/s write</em></span></div><div class="t r"><i style="width:71.2%"></i><span>6,473 <em>MB/s read</em></span></div></div>
 <div class="bar b-tb"><div class="lab">DATA · 990 PRO<small>alone, encrypted, Dec 11</small></div><div class="t w"><i style="width:40.2%"></i><span>3,652 <em>MB/s write</em></span></div><div class="t r"><i style="width:42.1%"></i><span>3,830 <em>MB/s read</em></span></div></div>
 <div class="bar b-tb"><div class="lab">Media · P310<small>alone, ACASIS, Dec 12</small></div><div class="t w"><i style="width:27.9%"></i><span>2,534 <em>MB/s write</em></span></div><div class="t r"><i style="width:34.8%"></i><span>3,162 <em>MB/s read</em></span></div></div>
 <div class="bar b-usb"><div class="lab">SSD BACKUP · SN350<small>alone, read-only, Nov 20</small></div><div class="t w"><span><em>write not tested</em></span></div><div class="t r"><i style="width:9.5%"></i><span>866 <em>MB/s read</em></span></div></div>
-<div class="bar b-usb"><div class="lab">Scratch Disk · KingSpec<small>alone, Fanxiang, Dec 2</small></div><div class="t w"><i style="width:10.7%"></i><span>976 <em>MB/s write</em></span></div><div class="t r"><i style="width:9.9%"></i><span>900 <em>MB/s read</em></span></div></div></div>
+<div class="bar b-usb"><div class="lab">Scratch Disk · KingSpec<small>alone, UGREEN, front port, Dec 17</small></div><div class="t w"><i style="width:11.3%"></i><span>1,025 <em>MB/s write</em></span></div><div class="t r"><i style="width:10.5%"></i><span>957 <em>MB/s read</em></span></div></div>
+<div class="bar b-usb5"><div class="lab">Mirror drive · One Touch<small>alone, hard drive, Dec 18</small></div><div class="t w"><i style="width:1.3%"></i><span>118 <em>MB/s write</em></span></div><div class="t r"><i style="width:1.9%"></i><span>170 <em>MB/s read</em></span></div></div></div>
 <div class="bars"><div class="bar b-tb"><div class="lab">DATA · 990 PRO<small>both at once</small></div><div class="t w"><i style="width:24.5%"></i><span>2,232 <em>MB/s write</em></span></div><div class="t r"><i style="width:22.1%"></i><span>2,011 <em>MB/s read</em></span></div></div>
 <div class="bar b-tb"><div class="lab">Media · P310<small>both at once, Mokin, Nov 23</small></div><div class="t w"><i style="width:19.7%"></i><span>1,788 <em>MB/s write</em></span></div><div class="t r"><i style="width:22.1%"></i><span>2,008 <em>MB/s read</em></span></div></div>
 <div class="bar b-tb"><div class="lab">DATA + Media<small>total, both on the dock</small></div><div class="t w"><i style="width:44.2%"></i><span>4,021 <em>MB/s write</em></span></div><div class="t r"><i style="width:44.2%"></i><span>4,019 <em>MB/s read</em></span></div></div>
@@ -223,14 +210,14 @@
 </section>
 <section><h2>Storage</h2>
 <div class="scroll"><table class=""><thead><tr><th>Volume</th><th>Drive</th><th class=n>Used</th><th class=n>Size</th><th class=n>Temp</th></tr></thead><tbody>
-<tr><td>Macintosh HD</td><td>Apple 512 GB internal</td><td class=n>283 GB</td><td class=n>494 GB</td><td class=n>35 °C</td></tr>
-<tr><td><a href="devices/media.html">Media</a></td><td>Crucial P310 2 TB, ACASIS enclosure (fan)</td><td class=n>934 GB</td><td class=n>2.0 TB</td><td class=n>30 °C</td></tr>
-<tr><td><a href="devices/data.html">DATA</a></td><td>Samsung 990 PRO 1 TB, Mokin enclosure, encrypted</td><td class=n>103 GB</td><td class=n>1.0 TB</td><td class=n>39 °C</td></tr>
-<tr><td><a href="devices/ssd-backup.html">SSD BACKUP</a></td><td>WD Green SN350 2 TB, Fanxiang enclosure</td><td class=n>1.32 TB</td><td class=n>2.0 TB</td><td class=n>44 °C</td></tr>
-<tr><td><a href="devices/scratch-disk.html">Scratch Disk</a></td><td>KingSpec 512 GB NVMe, Fanxiang enclosure on the dock</td><td class=n>126 GB</td><td class=n>512 GB</td><td class=n>51 °C</td></tr>
-<tr><td><a href="devices/backup-hdd.html">Backup</a></td><td>WD Elements 4 TB hard drive</td><td class=n>2.7 TB</td><td class=n>4.0 TB</td><td class=n>—</td></tr>
+<tr><td>Macintosh HD</td><td>Apple 512 GB internal</td><td class=n>236 GB</td><td class=n>494 GB</td><td class=n>35 °C</td></tr>
+<tr><td><a href="devices/media.html">Media</a></td><td>Crucial P310 2 TB, ACASIS enclosure (fan)</td><td class=n>1.21 TB</td><td class=n>2.0 TB</td><td class=n>30 °C</td></tr>
+<tr><td><a href="devices/data.html">DATA</a></td><td>Samsung 990 PRO 1 TB, Mokin enclosure, encrypted</td><td class=n>188 GB</td><td class=n>1.0 TB</td><td class=n>39 °C</td></tr>
+<tr><td><a href="devices/ssd-backup.html">SSD BACKUP</a></td><td>WD Green SN350 2 TB, Fanxiang enclosure, Time Machine (internal drive only)</td><td class=n>114 GB</td><td class=n>2.0 TB</td><td class=n>44 °C</td></tr>
+<tr><td><a href="devices/scratch-disk.html">Scratch Disk</a></td><td>KingSpec 512 GB NVMe, UGREEN enclosure on the front port</td><td class=n>17 GB</td><td class=n>512 GB</td><td class=n>—</td></tr>
+<tr><td><a href="devices/mirror-drive.html">Mirror drive</a></td><td>Seagate One Touch 8 TB hard drive, three mirror volumes</td><td class=n>1.45 TB</td><td class=n>8.0 TB</td><td class=n>—</td></tr>
 </tbody></table></div>
-<p class="note-t">Used space November 22; idle temperatures November 23 for DATA, December 12 for Media in the ACASIS, November 22 for the internal SSD. macOS cannot read temperatures through the USB enclosures; SSD BACKUP's and the Scratch Disk's come off their Fanxiang screens (November 30 and December 2). DATA and Media passed a file system check on November 22, the others on November 16.</p>
+<p class="note-t">Used space December 18; idle temperatures November 23 for DATA, December 12 for Media in the ACASIS, November 22 for the internal SSD. macOS cannot read temperatures through the USB enclosures; SSD BACKUP's comes off its Fanxiang screen (November 30). The <a href="devices/backup-hdd.html">Backup hard drive</a> was retired from Time Machine on December 18 and is kept unplugged as an archive. DATA and Media passed a file system check on November 22, the others on November 16.</p>
 </section>
 <section><h2>Network</h2>
 <div class="scroll"><table class=""><thead><tr><th>Interface</th><th>Link</th><th class=n>Down</th><th class=n>Up</th><th class=n>Idle ping</th></tr></thead><tbody>
@@ -252,8 +239,8 @@
 <p class="note-t">The MacBook Pro is no longer cabled to the mini. It runs from its own dock. See the <a href="macbook-pro.html">MacBook Pro page</a>.</p>
 </section>
 <section><h2>Desk layout PDFs</h2>
-<p class="note-t">Printable layouts of both desks, read from macOS (the mini on November 23, 2026, updated December 12; the MacBook on November 27): a port diagram, every negotiated link, storage, measured speeds and notes.</p>
-<div class="grid"><a class="card" href="downloads/mac-mini-desk-layout-2026-12-12.pdf"><span class="spd">PDF · Dec 12, 2026</span><b>Mac mini desk layout</b><span>Both monitors on the mini's own ports over DisplayPort, the Wavlink dock with Media (now in an ACASIS with a fan), DATA (encrypted) and the Scratch Disk, both Time Machine drives on the front ports, and the drive tests through December 12.</span><span class="go">Open PDF &rarr;</span></a><a class="card" href="downloads/macbook-pro-desk-layout-2026-11-27.pdf"><span class="spd">PDF · Nov 27, 2026</span><b>MacBook Pro desk layout</b><span>The work-from-home MacBook on the Ivanky 13-in-1 USB-C dock, one monitor on its own HDMI, the backups, the 2.5 GbE adapter and the network speed tests.</span><span class="go">Open PDF &rarr;</span></a></div>
+<p class="note-t">Printable layouts of both desks, read from macOS (the mini on November 23, 2026, updated December 18; the MacBook on November 27): a port diagram, every negotiated link, storage, measured speeds and notes.</p>
+<div class="grid"><a class="card" href="downloads/mac-mini-desk-layout-2026-12-18.pdf"><span class="spd">PDF · Dec 18, 2026</span><b>Mac mini desk layout</b><span>Both monitors on the mini's own ports over DisplayPort, the Wavlink dock with Media, DATA and the new 8 TB mirror drive, SSD BACKUP and the Scratch Disk on the front ports, Time Machine on SSD BACKUP only, and the drive tests through December 18.</span><span class="go">Open PDF &rarr;</span></a><a class="card" href="downloads/macbook-pro-desk-layout-2026-11-27.pdf"><span class="spd">PDF · Nov 27, 2026</span><b>MacBook Pro desk layout</b><span>The work-from-home MacBook on the Ivanky 13-in-1 USB-C dock, one monitor on its own HDMI, the backups, the 2.5 GbE adapter and the network speed tests.</span><span class="go">Open PDF &rarr;</span></a></div>
 </section>
 <section><h2>Earlier snapshots</h2><p class="note-t">How the desk looked on October 19, 2026, before the Wavlink dock and the KTC monitor: the <a href="mac-mini-m6-scan.html">full scan</a> and the <a href="mac-mini-map.html">chip and dock map</a>.</p></section>
 </main>
