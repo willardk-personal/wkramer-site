@@ -1,5 +1,5 @@
 <svg viewBox="0 0 1160 845" role="img" aria-labelledby="dgT">
-        <title id="dgT">Port map: the Mac mini drives both displays, the home network, SSD BACKUP and the Scratch Disk on its two front USB-C ports, and the Wavlink dock, which carries two NVMe SSDs, the 8TB mirror drive on its front 30W port, a LAN adapter and a Blu-ray burner.</title>
+        <title id="dgT">Port map: the Mac mini drives both displays, the home network, SSD BACKUP on one front USB-C port with the other kept free, and the Wavlink dock, which carries two NVMe SSDs, the 8TB mirror drive on its front 30W port, the Scratch Disk, a LAN adapter and a Blu-ray burner.</title>
 
         <!-- links -->
         <line x1="97" y1="260" x2="97" y2="148" class="ln l-dp"/>
@@ -23,11 +23,12 @@
         <text x="283" y="524" class="lbl c-mut">wireless</text>
 
         <line x1="185" y1="480" x2="185" y2="690" class="ln l-u10"/>
-        <line x1="97" y1="690" x2="272" y2="690" class="ln l-u10"/>
+        <line x1="97" y1="690" x2="185" y2="690" class="ln l-u10"/>
+        <line x1="185" y1="690" x2="272" y2="690" class="ln l-free"/>
         <line x1="97" y1="690" x2="97" y2="715" class="ln l-u10"/>
-        <line x1="272" y1="690" x2="272" y2="715" class="ln l-u10"/>
+        <line x1="272" y1="690" x2="272" y2="715" class="ln l-free"/>
         <text x="105" y="708" class="lbl c-u10">10 Gb/s</text>
-        <text x="280" y="708" class="lbl c-u10">10 Gb/s</text>
+        <text x="280" y="708" class="lbl2">free</text>
 
         <line x1="638" y1="181" x2="760" y2="181" class="ln l-tb"/>
         <text x="699" y="172" class="lbl c-tb" text-anchor="middle">40 Gb/s</text>
@@ -40,6 +41,8 @@
         <text x="699" y="500" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
         <line x1="638" y1="585" x2="760" y2="585" class="ln l-u2"/>
         <text x="699" y="576" class="lbl c-u2" text-anchor="middle">480 Mb/s</text>
+        <line x1="638" y1="661" x2="760" y2="661" class="ln l-u10"/>
+        <text x="699" y="652" class="lbl c-u10" text-anchor="middle">10 Gb/s</text>
 
         <!-- top: left display on R1, main (right) display on R4 -->
         <rect x="15" y="30" width="165" height="118" rx="8" class="node"/>
@@ -65,7 +68,7 @@
         <text x="48" y="320" class="t-big">Mac mini</text>
         <text x="48" y="342" class="t2">M6 · Mac18,5 · 16GB</text>
         <text x="48" y="384" class="t2">Internal 512GB SSD</text>
-        <text x="48" y="402" class="t2">Front USB-C: both used</text>
+        <text x="48" y="402" class="t2">Front USB-C: one kept free</text>
         <text x="97" y="470" class="tag" text-anchor="middle">en0</text>
         <text x="185" y="470" class="tag" text-anchor="middle">2× USB-C</text>
         <text x="272" y="470" class="tag" text-anchor="middle">en1 · BT</text>
@@ -90,11 +93,11 @@
         <text x="28" y="779" class="t2">Fanxiang, status screen</text>
         <text x="28" y="805" class="tm">Time Machine · RTL9210</text>
 
-        <rect x="190" y="715" width="165" height="106" rx="8" class="node"/>
-        <text x="203" y="741" class="t1">Scratch Disk</text>
-        <text x="203" y="761" class="t2">KingSpec 512GB NVMe</text>
-        <text x="203" y="779" class="t2">UGREEN enclosure</text>
-        <text x="203" y="805" class="tm">Claude temp · RTL9210</text>
+        <rect x="190" y="715" width="165" height="106" rx="8" class="node" style="fill:none;stroke-dasharray:5 5"/>
+        <text x="203" y="741" class="t1">Free front USB-C</text>
+        <text x="203" y="761" class="t2">Kept open for a random</text>
+        <text x="203" y="779" class="t2">device, 10 Gb/s</text>
+        <text x="203" y="805" class="tm">0x02240000</text>
 
         <!-- wavlink -->
         <rect x="430" y="40" width="230" height="750" rx="14" class="node dock"/>
@@ -116,8 +119,9 @@
         <text x="460" y="496" class="t1">USB hub · 10 Gb/s</text>
         <text x="460" y="530" class="tm">Intel 8087:5787</text>
         <text x="460" y="546" class="tm">+ Parade hubs</text>
-        <text x="460" y="616" class="t2">Shared by these two</text>
-        <text x="460" y="634" class="t2">on one 10 Gb/s link</text>
+        <text x="460" y="616" class="t2">Shared by these three</text>
+        <text x="460" y="634" class="t2">and the mirror drive</text>
+        <text x="460" y="652" class="t2">on one 10 Gb/s link</text>
 
         <!-- right column: thunderbolt -->
         <rect x="760" y="150" width="385" height="62" rx="8" class="node"/>
@@ -140,5 +144,9 @@
         <rect x="760" y="554" width="385" height="62" rx="8" class="node"/>
         <text x="774" y="580" class="t1">Blu-ray burner · LG BU40N</text>
         <text x="774" y="600" class="t2">HL-DT-ST BD-RE BU40N · "ASUS External Drive" bridge</text>
+
+        <rect x="760" y="630" width="385" height="62" rx="8" class="node"/>
+        <text x="774" y="656" class="t1">Scratch Disk · KingSpec 512GB NVMe</text>
+        <text x="774" y="676" class="t2">Claude temp · UGREEN, RTL9210 · behind one Parade hub</text>
 
       </svg>

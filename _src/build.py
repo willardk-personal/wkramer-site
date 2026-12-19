@@ -121,10 +121,11 @@ D.append(dict(
             ("Thunderbolt", '<a href="media.html">Media</a> · Crucial P310 in an ACASIS enclosure (since December 12)', "40 Gb/s", "Thunderbolt"),
             ("Thunderbolt", '<a href="data.html">DATA</a> · Samsung 990 PRO in a Mokin enclosure', "40 Gb/s USB4", "Thunderbolt"),
             ("Thunderbolt (front, 30 W)", '<a href="mirror-drive.html">Mirror drive</a> · Seagate One Touch 8 TB, bus-powered (since December 18)', "5 Gb/s USB 3, over USB4", "USB 3 hub, straight on the Intel hub"),
+            ("USB 3 hub", '<a href="scratch-disk.html">Scratch Disk</a> · KingSpec in a UGREEN enclosure (since December 18 evening)', "10 Gb/s", "USB 3 hub, behind one Parade hub"),
             ("USB 3 hub", '<a href="lan-adapter.html">Realtek 2.5G LAN</a>', "5 Gb/s", "USB 3 hub"),
             ("USB 2 side", '<a href="blu-ray.html">Blu-ray burner</a>', "480 Mb/s", "USB 2 hub"),
         ]),
-            '<p class="note-t">The dock\'s four USB-A ports are rated 10 Gb/s each, but everything USB shares one 10 Gb/s link inside the dock: the mirror drive, the LAN adapter and the Blu-ray burner. The front 30 W port is the only one with power to spare (5 V / 3 A; the USB-A ports allocate 4.5 W), so since December 18 it runs the bus-powered 8 TB mirror drive. Until then it was the charging spot for the iPad mini or iPhone, which picked its full 30 W (15 V / 2 A over USB-C PD). The Scratch Disk moved to the mini\'s own front USB-C port on December 17, and the Backup hard drive, back on this hub briefly, was retired on December 18.</p>'),
+            '<p class="note-t">The dock\'s four USB-A ports are rated 10 Gb/s each, but everything USB shares one 10 Gb/s link inside the dock: the mirror drive, the Scratch Disk, the LAN adapter and the Blu-ray burner. The front 30 W port is the only one with power to spare (5 V / 3 A; the USB-A ports allocate 4.5 W), so since December 18 it runs the bus-powered 8 TB mirror drive. Until then it was the charging spot for the iPad mini or iPhone, which picked its full 30 W (15 V / 2 A over USB-C PD). The Scratch Disk spent December 17 and 18 on the mini\'s own front USB-C port, then came back to this hub on the evening of December 18 so one front port stays free; the Backup hard drive, back on this hub briefly, was retired on December 18.</p>'),
         sec("One shared uplink", '<p>Everything behind the dock shares the single 40 Gb/s link to the mini. Run alone, each NVMe drive reads about 3.8 GB/s. Run together, they split a ceiling of about 4 GB/s.</p>',
             bars([
                 ("DATA alone", "990 PRO", 3669, 3835, "tb"),
@@ -239,7 +240,7 @@ D.append(dict(
             ("Drive", "WD Green SN350 2 TB, PCIe Gen3, QLC flash, no DRAM cache"),
             ("Enclosure", 'Fanxiang USB enclosure with a status screen, Realtek RTL9210 bridge <span class="mono">(0bda:9210)</span>. A UGREEN enclosure until late November.'),
             ("Link", "USB 10 Gb/s, the most the front port and the enclosure both offer"),
-            ("Where", 'One of the mini\'s two front USB-C ports <span class="mono">(0x02210000)</span>. The other carries the <a href="scratch-disk.html">Scratch Disk</a>; the two share one 10 Gb/s bus inside the mini.'),
+            ("Where", 'One of the mini\'s two front USB-C ports <span class="mono">(0x02210000)</span>. The other is kept free for whatever needs plugging in; the two share one 10 Gb/s bus inside the mini.'),
             ("Volume", "SSD BACKUP (case-sensitive APFS, encrypted). 114 GB used, 1.9 TB free (December 18)."),
             ("Job", 'The only Time Machine destination since December 18, hourly, internal drive only. <a href="media.html">Media</a> and <a href="data.html">DATA</a> are excluded; the <a href="mirror-drive.html">mirror drive</a> copies them every night.'),
         ])),
@@ -320,21 +321,22 @@ D.append(dict(
 # ---------------------------------------------------------------- Scratch Disk
 D.append(dict(
     slug="scratch-disk", checked="December 18, 2026", name="Scratch Disk", em="KingSpec 512 GB", group="Storage", bus="usb", spd="10 Gb/s USB",
-    card="KingSpec 512 GB NVMe in a UGREEN USB enclosure on the mini's front port. Claude's working space: 1,025 MB/s write, 957 read.",
-    lede="Working space. A KingSpec 512 GB NVMe drive in a UGREEN USB enclosure, on the mini's second front USB-C port since December 17. It holds Claude's temporary files, scripts and test results.",
-    path=[MINI, ("wire", "front USB-C · 10 Gb/s", "usb"), ("node", "UGREEN enclosure", "Realtek RTL9210", None), ("wire", "NVMe", "usb"), ("node", "KingSpec 512 GB", "volume Scratch Disk", "me")],
-    stats=[("1,025", "MB/s", "write"), ("957", "MB/s", "read"), ("40.4k", "IOPS", "random 4k read"), ("17", "GB", "used of 512 GB")],
+    card="KingSpec 512 GB NVMe in a UGREEN USB enclosure on the Wavlink's USB hub. Claude's working space: 961 MB/s write, 690 read.",
+    lede="Working space. A KingSpec 512 GB NVMe drive in a UGREEN USB enclosure, on the Wavlink dock's USB hub since the evening of December 18, so one of the mini's front USB-C ports stays free. It holds Claude's temporary files, scripts and test results.",
+    path=[MINI, UPLINK, DOCK, ("wire", "USB hub · 10 Gb/s", "usb"), ("node", "UGREEN enclosure", "Realtek RTL9210", None), ("wire", "NVMe", "usb"), ("node", "KingSpec 512 GB", "volume Scratch Disk", "me")],
+    stats=[("961", "MB/s", "write"), ("690", "MB/s", "read"), ("39.9k", "IOPS", "random 4k read"), ("17", "GB", "used of 512 GB")],
     body=[
         sec("The drive and its enclosure", spec([
             ("Drive", 'KingSpec 512 GB M.2 NVMe, PCIe Gen3 x4, 2280. The bridge reports it as "NE-512 2280".'),
             ("Enclosure", 'UGREEN USB enclosure, Realtek RTL9210 bridge <span class="mono">(0bda:9210, firmware 0x2001)</span>. It was in a Fanxiang from December 2 to 17.'),
             ("Link", "USB 10 Gb/s"),
-            ("Where", 'The mini\'s second front USB-C port <span class="mono">(0x02240000)</span>, sharing one 10 Gb/s bus with SSD BACKUP. On the dock\'s Intel-hub port until December 17, which the mirror drive took.'),
+            ("Where", 'The Wavlink dock\'s USB hub, behind one Parade hub under the Intel hub <span class="mono">(0x01243000)</span>, sharing the dock\'s one 10 Gb/s USB link. On the mini\'s second front USB-C port December 17 to 18; moved back to keep that port free for a random device. Before December 17 it was on the dock\'s Intel-hub port, which the mirror drive took.'),
             ("Volume", "Scratch Disk (APFS, owners disabled). 17 GB used of 512 GB (December 18)."),
             ("History", 'The second of two identical KingSpecs, the mini\'s Scratch Disk since November 28. The first one went to the <a href="../macbook/scratch-disk.html">MacBook\'s Ivanky dock</a> on November 27.'),
         ])),
         sec("Measured speed", bars([
-            ("UGREEN, mini front USB-C", "Dec 17, final layout", 1025, 957, "usb"),
+            ("UGREEN, dock USB hub, one Parade hub down", "Dec 18, current", 961, 690, "usb"),
+            ("UGREEN, mini front USB-C", "Dec 17", 1025, 957, "usb"),
             ("Fanxiang, same front port", "Dec 17, reads capped", 1032, 332, "usb"),
             ("Fanxiang, dock Intel-hub port", "Dec 2", 976, 900, "usb"),
             ("UGREEN, same port", "Nov 28", 976, 849, "usb"),
@@ -342,12 +344,13 @@ D.append(dict(
             ("UGREEN, dock orange USB-A", "Nov 28, two Parade hubs down", 953, 271, "usb"),
         ], 1250),
             '<p class="note-t">fio, 8 GB direct I/O, median of three. The bar scale ends at 1,250 MB/s, the ceiling of a 10 Gb/s USB link. No errors in any run.</p>',
-            table(["Small random I/O", "UGREEN, front port, Dec 17", "Fanxiang, dock, Dec 2"], [
-                ("4k read, queue depth 32", "40.4k IOPS", "40.5k IOPS"),
-                ("4k read, queue depth 1", "5.7k IOPS", "5.5k IOPS"),
-                ("4k 70/30 mix, queue depth 32", "14.8k / 6.4k IOPS", "14.6k / 6.3k IOPS"),
+            table(["Small random I/O", "UGREEN, dock hub, Dec 18", "UGREEN, front port, Dec 17", "Fanxiang, dock, Dec 2"], [
+                ("4k read, queue depth 32", "39.9k IOPS", "40.4k IOPS", "40.5k IOPS"),
+                ("4k read, queue depth 1", "5.3k IOPS", "5.7k IOPS", "5.5k IOPS"),
+                ("4k 70/30 mix, queue depth 32", "14.1k / 6.1k IOPS", "14.8k / 6.4k IOPS", "14.6k / 6.3k IOPS"),
             ]),
-            '<p>On December 17 it moved to the mini\'s front port, the fastest spot, to free the dock\'s 30 W port for the mirror drive. In its Fanxiang there, reads stuck near 330 MB/s on every pass, in either plug orientation, while writes were fine. In the older UGREEN (a different firmware on the same Realtek chip) the same port read at full speed, and SSD BACKUP\'s Fanxiang also reads at full speed on the other front port. So the cap came from the Fanxiang\'s firmware on that one port, not the port or the drive. On the dock\'s orange USB-A ports, two hubs down, reads stuck near 270 MB/s.</p>'),
+            '<p>On December 17 it moved to the mini\'s front port, the fastest spot, to free the dock\'s 30 W port for the mirror drive. In its Fanxiang there, reads stuck near 330 MB/s on every pass, in either plug orientation, while writes were fine. In the older UGREEN (a different firmware on the same Realtek chip) the same port read at full speed, and SSD BACKUP\'s Fanxiang also reads at full speed on the other front port. So the cap came from the Fanxiang\'s firmware on that one port, not the port or the drive. On the dock\'s orange USB-A ports, two hubs down, reads stuck near 270 MB/s.</p>',
+            '<p>On the evening of December 18 it went back to the dock, one Parade hub down, to keep a front USB-C port free. Writes barely moved (961 MB/s against 1,025); reads dropped about 28% (690 against 957), from sharing the dock\'s one 10 Gb/s USB link and the extra hub hop. Plenty for rips and encodes.</p>'),
         sec("Health", spec([
             ("Temperature", "51 °C, just after the speed test"),
             ("Health", "100%"),
@@ -535,7 +538,7 @@ for i, d in enumerate(D):
 svg = (ROOT / "_src/diagram.svg").read_text().replace('<text x="28" y="650" class="tm">192.168.1.2</text>', "")
 HITS = [("ktc-h24t7", "dp", 190, 30, 165, 118), ("ktc-h24t7-hdmi", "dp", 15, 30, 165, 118), ("ssd-backup", "usb", 15, 715, 165, 106), ("mirror-drive", "usb5", 760, 302, 385, 62),
         ("wavlink-dock", "tb", 430, 40, 230, 100), ("media", "tb", 760, 150, 385, 62), ("data", "tb", 760, 226, 385, 62),
-        ("scratch-disk", "usb", 190, 715, 165, 106), ("lan-adapter", "net", 760, 478, 385, 62),
+        ("scratch-disk", "usb", 760, 630, 385, 62), ("lan-adapter", "net", 760, 478, 385, 62),
         ("blu-ray", "usb2", 760, 554, 385, 62), ("home-network", "net", 15, 560, 165, 110)]
 names = {d["slug"]: d["name"] for d in D}
 hits = "".join(f'<a href="devices/{s}.html" class="b-{b}" aria-label="{names[s]}"><rect class="hit" x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/></a>' for s, b, x, y, w, h in HITS)
@@ -562,7 +565,7 @@ hub = "\n".join([
         ("Memory and storage", "16 GB, 512 GB internal SSD (236 GB used)"),
         ("Software", "macOS 27.2.1"),
         ("Back ports", "3 Thunderbolt 4 (R1 second monitor, R4 main monitor, R2 dock), HDMI (free), 2.5 Gb Ethernet"),
-        ("Front ports", "2 USB-C at 10 Gb/s (SSD BACKUP and the Scratch Disk), headphone jack"),
+        ("Front ports", "2 USB-C at 10 Gb/s (SSD BACKUP; the other kept free for a random device), headphone jack"),
         ("Wireless", "Wi-Fi 7, Bluetooth 6. MX Keys S keyboard and MX Anywhere 3S mouse over Bluetooth."),
     ])),
     sec("Every link, against its maximum", '<p class="note-t">The most each port allows, next to what macOS reports as negotiated on November 23, with the USB devices re-read December 18. Every link negotiates its maximum.</p>',
@@ -571,7 +574,7 @@ hub = "\n".join([
             ("Mac mini → " + L("ktc-h24t7-hdmi", "KTC H24T7 #2") + '<br><span class="sub">Left. Port R1, USB-C to DP cable</span>', "DP alt mode", "DP 4 lanes, HBR3", "4 lanes, top rate, no compression · 180 Hz, VRR", OK),
             ("Mac mini → " + L("ktc-h24t7", "KTC H24T7") + '<br><span class="sub">Main, right. Port R4, USB-C to DP cable</span>', "DP alt mode", "DP 4 lanes, HBR3", "4 lanes, top rate, no compression · 180 Hz, VRR", OK),
             ("Mac mini → " + L("ssd-backup", "SSD BACKUP") + '<br><span class="sub">Front USB-C, Fanxiang enclosure</span>', "Realtek RTL9210", "10 Gb/s", "10 Gb/s", OK),
-            ("Mac mini → " + L("scratch-disk", "Scratch Disk") + '<br><span class="sub">Second front USB-C, UGREEN enclosure, since December 17</span>', "Realtek RTL9210", "10 Gb/s", "10 Gb/s", OK),
+            ("Wavlink → " + L("scratch-disk", "Scratch Disk") + '<br><span class="sub">Dock USB hub, behind one Parade hub, UGREEN enclosure, since December 18</span>', "Realtek RTL9210", "10 Gb/s", "10 Gb/s", OK),
             ("Wavlink → Media's ACASIS enclosure" + '<br><span class="sub">Since December 12, on the port the Mokin used</span>', "ACASIS TBU405Pro", "40 Gb/s", "40 Gb/s", OK),
             ("↳ " + L("media", "Media") + " · Crucial P310", "Crucial P310 (QLC)", "PCIe Gen3 x4 (enclosure)", "Gen3 x4, 8 GT/s", OK),
             ("Wavlink → DATA\'s Mokin enclosure", "ASMedia 246x", "40 Gb/s", "40 Gb/s USB4", OK),
@@ -581,13 +584,13 @@ hub = "\n".join([
             ("Wavlink → " + L("blu-ray", "Blu-ray burner") + " · LG BU40N", "ASUS External Drive bridge", "USB 2", "480 Mb/s", OK),
             ("Mac mini → " + L("home-network", "home network") + '<br><span class="sub">en0, into the ACASIS 2.5GbE switch</span>', "Built-in 2.5GbE", "2.5 Gb/s", "2500Base-T full duplex", OK),
         ])),
-    sec("Drive speeds", '<p class="note-t">fio, 8 GB direct I/O. DATA and Media are the median of three runs: DATA encrypted on December 11, Media in the ACASIS on December 12. The both-at-once runs are from November 23, with Media still in the Mokin. The internal SSD and SSD BACKUP were last tested November 20, on the same layout; the Scratch Disk on December 17, on the mini\'s front port; the mirror drive on December 18.</p>',
+    sec("Drive speeds", '<p class="note-t">fio, 8 GB direct I/O. DATA and Media are the median of three runs: DATA encrypted on December 11, Media in the ACASIS on December 12. The both-at-once runs are from November 23, with Media still in the Mokin. The internal SSD and SSD BACKUP were last tested November 20, on the same layout; the Scratch Disk and the mirror drive on December 18, both on the dock.</p>',
         bars([
             ("Internal SSD", "alone, Nov 20", 5781, 6473, "usb2"),
             ("DATA · 990 PRO", "alone, encrypted, Dec 11", 3652, 3830, "tb"),
             ("Media · P310", "alone, ACASIS, Dec 12", 2534, 3162, "tb"),
             ("SSD BACKUP · SN350", "alone, read-only, Nov 20", None, 866, "usb"),
-            ("Scratch Disk · KingSpec", "alone, UGREEN, front port, Dec 17", 1025, 957, "usb"),
+            ("Scratch Disk · KingSpec", "alone, UGREEN, dock USB hub, Dec 18", 961, 690, "usb"),
             ("Mirror drive · One Touch", "alone, hard drive, Dec 18", 118, 170, "usb5"),
         ], 7456),
         bars([
@@ -602,7 +605,7 @@ hub = "\n".join([
         (L("media", "Media"), "Crucial P310 2 TB, ACASIS enclosure (fan)", "1.21 TB", "2.0 TB", "30 °C"),
         (L("data", "DATA"), "Samsung 990 PRO 1 TB, Mokin enclosure, encrypted", "188 GB", "1.0 TB", "39 °C"),
         (L("ssd-backup", "SSD BACKUP"), "WD Green SN350 2 TB, Fanxiang enclosure, Time Machine (internal drive only)", "114 GB", "2.0 TB", "44 °C"),
-        (L("scratch-disk", "Scratch Disk"), "KingSpec 512 GB NVMe, UGREEN enclosure on the front port", "17 GB", "512 GB", "—"),
+        (L("scratch-disk", "Scratch Disk"), "KingSpec 512 GB NVMe, UGREEN enclosure on the dock\'s USB hub", "17 GB", "512 GB", "—"),
         (L("mirror-drive", "Mirror drive"), "Seagate One Touch 8 TB hard drive, three mirror volumes", "1.45 TB", "8.0 TB", "—"),
     ], num=(2, 3, 4)), '<p class="note-t">Used space December 18; idle temperatures November 23 for DATA, December 12 for Media in the ACASIS, November 22 for the internal SSD. macOS cannot read temperatures through the USB enclosures; SSD BACKUP\'s comes off its Fanxiang screen (November 30). The ' + L("backup-hdd", "Backup hard drive") + ' was retired from Time Machine on December 18 and is kept unplugged as an archive. DATA and Media passed a file system check on November 22, the others on November 16.</p>'),
     sec("Network", table(["Interface", "Link", "Down", "Up", "Idle ping"], [
@@ -623,7 +626,7 @@ hub = "\n".join([
         ("Internal SSD", "512 GB", "1 TB"),
         ("Thunderbolt", "Thunderbolt 4, 40 Gb/s", "Thunderbolt 5, up to 120 Gb/s"),
     ]), '<p class="note-t">The MacBook Pro is no longer cabled to the mini. It runs from its own dock. See the <a href="macbook-pro.html">MacBook Pro page</a>.</p>'),
-    sec("Desk layout PDFs", '<p class="note-t">Printable layouts of both desks, read from macOS (the mini on November 23, 2026, updated December 18; the MacBook on November 27): a port diagram, every negotiated link, storage, measured speeds and notes.</p>', '<div class="grid"><a class="card" href="downloads/mac-mini-desk-layout-2026-12-18.pdf"><span class="spd">PDF · Dec 18, 2026</span><b>Mac mini desk layout</b><span>Both monitors on the mini\'s own ports over DisplayPort, the Wavlink dock with Media, DATA and the new 8 TB mirror drive, SSD BACKUP and the Scratch Disk on the front ports, Time Machine on SSD BACKUP only, and the drive tests through December 18.</span><span class="go">Open PDF &rarr;</span></a><a class="card" href="downloads/macbook-pro-desk-layout-2026-11-27.pdf"><span class="spd">PDF · Nov 27, 2026</span><b>MacBook Pro desk layout</b><span>The work-from-home MacBook on the Ivanky 13-in-1 USB-C dock, one monitor on its own HDMI, the backups, the 2.5 GbE adapter and the network speed tests.</span><span class="go">Open PDF &rarr;</span></a></div>'),
+    sec("Desk layout PDFs", '<p class="note-t">Printable layouts of both desks, read from macOS (the mini on November 23, 2026, updated the evening of December 18; the MacBook on November 27): a port diagram, every negotiated link, storage, measured speeds and notes.</p>', '<div class="grid"><a class="card" href="downloads/mac-mini-desk-layout-2026-12-18.pdf"><span class="spd">PDF · Dec 18, 2026</span><b>Mac mini desk layout</b><span>Both monitors on the mini\'s own ports over DisplayPort, the Wavlink dock with Media, DATA and the new 8 TB mirror drive, the Scratch Disk on the dock\'s USB hub, SSD BACKUP on one front port with the other kept free, Time Machine on SSD BACKUP only, and the drive tests through December 18.</span><span class="go">Open PDF &rarr;</span></a><a class="card" href="downloads/macbook-pro-desk-layout-2026-11-27.pdf"><span class="spd">PDF · Nov 27, 2026</span><b>MacBook Pro desk layout</b><span>The work-from-home MacBook on the Ivanky 13-in-1 USB-C dock, one monitor on its own HDMI, the backups, the 2.5 GbE adapter and the network speed tests.</span><span class="go">Open PDF &rarr;</span></a></div>'),
     '<section><h2>Earlier snapshots</h2><p class="note-t">How the desk looked on October 19, 2026, before the Wavlink dock and the KTC monitor: the <a href="mac-mini-m6-scan.html">full scan</a> and the <a href="mac-mini-map.html">chip and dock map</a>.</p></section>',
 ])
 hero = (f'<div class="eyebrow">Checked {CHECKED}, updated December 18, 2026 · Mac18,5</div>\n'
