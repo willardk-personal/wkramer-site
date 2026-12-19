@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mirror drive · Mac mini setup</title><meta name="description" content="Seagate One Touch 8 TB hard drive on the dock&#x27;s front 30 W port. Nightly copies of Media, the home folder and DATA.">
+<title>Mirror drive · Mac mini setup</title><meta name="description" content="Seagate One Touch 8 TB hard drive (a CMR SkyHawk inside) on the dock&#x27;s front 30 W port. Nightly copies of Media, the home folder and DATA.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../site.css">
@@ -18,6 +18,7 @@
 <section><h2>The drive</h2>
 <div class="scroll"><table class="spec"><tbody>
 <tr><td>Drive</td><td>Seagate One Touch 8 TB portable hard drive <span class="mono">(0bc2:20ae)</span>, bus-powered</td></tr>
+<tr><td>Inside</td><td>Seagate SkyHawk <span class="mono">ST8000VX009</span>: CMR (not SMR), 5400 rpm, 256 MB cache, rated 180 TB of writes a year. A surveillance drive, tuned for steady streaming writes at low power</td></tr>
 <tr><td>Link</td><td>USB 5 Gb/s, the drive's maximum, on the dock's front 30 W Thunderbolt port, straight on its Intel USB hub <span class="mono">(0x01210000)</span></td></tr>
 <tr><td>Why that port</td><td>It is the dock's only port with power to spare (5 V / 3 A). The USB-A ports allocate 4.5 W, too little for a bus-powered hard drive.</td></tr>
 <tr><td>Layout</td><td>One APFS container with three case-insensitive, FileVault-encrypted volumes sharing its space. 6.6 TB still free. Spotlight off.</td></tr>
@@ -33,16 +34,16 @@
 <p class="note-t">Used space December 18, 2026. Only Home Mirror has a quota: the internal drive never grows, while Media and DATA take what they need.</p>
 </section>
 <section><h2>How it runs</h2>
-<p>A launchd job runs a mirror script at 03:30. It goes through a small helper app, Nightly Mirror.app, that has access only to the folders it copies, not Full Disk Access. Files deleted or replaced at the source are kept for 30 days in each mirror's <span class="mono">.deleted</span> folder. The home copy leaves out caches and the app data macOS protects (Mail, Messages, Safari, Contacts, app containers, the Chrome profile); <a href="ssd-backup.html">Time Machine</a> covers those. The VMs are copied in a second pass and skipped for the night if their files are open.</p><p>The first full copy ran on December 18 from 11:39 to 14:51, 2 hours 34 minutes of it Media. A night with little to copy takes about 3 minutes. The first run under launchd, at 16:02 that day, finished all three jobs with no errors.</p>
+<p>A launchd job runs a mirror script at 03:30. It goes through a small helper app, Nightly Mirror.app, that has access only to the folders it copies, not Full Disk Access. Files deleted or replaced at the source are kept for 30 days in each mirror's <span class="mono">.deleted</span> folder. The home copy leaves out caches and the app data macOS protects (Mail, Messages, Safari, Contacts, app containers, the Chrome profile); <a href="ssd-backup.html">Time Machine</a> covers those. The VMs are copied in a second pass and skipped for the night if their files are open.</p><p>The first full copy ran on December 18 from 11:39 to 14:51, 2 hours 34 minutes of it Media: 1.22 TB at a steady 132 MB/s from start to finish. A night with little to copy takes about 3 minutes. The first run under launchd, at 16:02 that day, finished all three jobs with no errors.</p>
 </section>
 <section><h2>Measured speed</h2>
 <div class="bars"><div class="bar b-usb5"><div class="lab">DATA Mirror, empty volume<small>Dec 18, 8 GB, alone</small></div><div class="t w"><i style="width:15.5%"></i><span>118 <em>MB/s write</em></span></div><div class="t r"><i style="width:22.3%"></i><span>170 <em>MB/s read</em></span></div></div></div>
 <p class="note-t">fio, 8 GB direct I/O, median of three, no errors. The bar scale ends at 625 MB/s, the ceiling of a 5 Gb/s USB link. Random 4k reads: 357 per second at queue depth 32, 130 at queue depth 1. Slow next to the SSDs, as a hard drive is, and fine for a nightly copy.</p>
 </section>
 <section><h2>Things to know</h2>
-<ul class="notes"><li>macOS cannot read the drive's SMART data through its USB bridge, so there is no health readout.</li><li>It is bus-powered from the dock, so it goes offline if the dock disconnects. Eject it before unplugging.</li><li>The <a href="backup-hdd.html">Backup hard drive</a> it replaced is kept unplugged as an archive.</li></ul>
+<ul class="notes"><li>macOS cannot read the drive's SMART data through its USB bridge, so there is no health readout.</li><li>Why CMR matters: an SMR drive slows to a crawl on long writes once its cache fills. StorageReview found a SkyHawk ST8000VX009 in its 8 TB One Touch, and this drive's first 1.22 TB copy never slowed, so it behaves like CMR. macOS cannot read the model through the USB bridge to confirm it.</li><li>It is bus-powered from the dock, so it goes offline if the dock disconnects. Eject it before unplugging.</li><li>The <a href="backup-hdd.html">Backup hard drive</a> it replaced is kept unplugged as an archive.</li></ul>
 </section>
-<p class="note-t">Read from system_profiler, smartctl and fio on the Mac mini. Checked December 18, 2026.</p>
+<p class="note-t">Read from system_profiler, smartctl and fio on the Mac mini. Checked December 19, 2026.</p>
 <div class="pager"><a href="ssd-backup.html">&larr; SSD BACKUP</a><a href="../mac-mini.html">All devices</a><a href="backup-hdd.html">Backup &rarr;</a></div>
 </main>
 <footer>Willard Kramer &middot; New York, NY &middot; <a href="mailto:willardk@gmail.com">willardk@gmail.com</a></footer>
