@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scratch Disk · Mac mini setup</title><meta name="description" content="KingSpec 512 GB NVMe in a UGREEN USB enclosure on the Wavlink&#x27;s USB hub. Claude&#x27;s working space: 961 MB/s write, 690 read.">
+<title>Scratch Disk · Mac mini setup</title><meta name="description" content="KingSpec 512 GB NVMe in a UGREEN USB enclosure, on a USB hub on the mini&#x27;s front port. Claude&#x27;s working space: 1004 MB/s write, 917 read.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../site.css">
@@ -10,9 +10,9 @@
 <div class="hero">
 <div class="eyebrow"><a href="../mac-mini.html">Mac mini setup</a> / Storage / <b>10 Gb/s USB</b></div>
 <h1>Scratch Disk <em>KingSpec 512 GB</em></h1>
-<p class="lede">Working space. A KingSpec 512 GB NVMe drive in a UGREEN USB enclosure, on the Wavlink dock's USB hub since the evening of December 18, so one of the mini's front USB-C ports stays free. It holds Claude's temporary files, scripts and test results.</p>
-<div class="path" aria-label="Signal path from the Mac mini"><a class="hop" href="../mac-mini.html"><b>Mac mini M6</b><span>Mac18,5</span></a><div class="wire b-tb"><span>40 Gb/s · R2</span><i></i></div><a class="hop" href="wavlink-dock.html"><b>Wavlink dock</b><span>WL-UTD58</span></a><div class="wire b-usb"><span>USB hub · 10 Gb/s</span><i></i></div><div class="hop"><b>UGREEN enclosure</b><span>Realtek RTL9210</span></div><div class="wire b-usb"><span>NVMe</span><i></i></div><div class="hop me"><b>KingSpec 512 GB</b><span>volume Scratch Disk</span></div></div>
-<div class="stats"><div class="stat"><b>961<small>MB/s</small></b><span>write</span></div><div class="stat"><b>690<small>MB/s</small></b><span>read</span></div><div class="stat"><b>39.9k<small>IOPS</small></b><span>random 4k read</span></div><div class="stat"><b>17<small>GB</small></b><span>used of 512 GB</span></div></div>
+<p class="lede">Working space. A KingSpec 512 GB NVMe drive in a UGREEN USB enclosure, on a small UGREEN USB hub on the mini's front USB-C port since December 20, beside SSD BACKUP, so the other front port stays free. It holds Claude's temporary files, scripts and test results.</p>
+<div class="path" aria-label="Signal path from the Mac mini"><a class="hop" href="../mac-mini.html"><b>Mac mini M6</b><span>Mac18,5</span></a><div class="wire b-usb"><span>front USB-C · 10 Gb/s</span><i></i></div><div class="hop"><b>UGREEN USB hub</b><span>Genesys 05e3:0625</span></div><div class="wire b-usb"><span>10 Gb/s</span><i></i></div><div class="hop"><b>UGREEN enclosure</b><span>Realtek RTL9210</span></div><div class="wire b-usb"><span>NVMe</span><i></i></div><div class="hop me"><b>KingSpec 512 GB</b><span>volume Scratch Disk</span></div></div>
+<div class="stats"><div class="stat"><b>1004<small>MB/s</small></b><span>write</span></div><div class="stat"><b>917<small>MB/s</small></b><span>read</span></div><div class="stat"><b>40.7k<small>IOPS</small></b><span>random 4k read</span></div><div class="stat"><b>15<small>GB</small></b><span>used of 512 GB</span></div></div>
 </div></div></div>
 <div class="wrap"><main>
 <section><h2>The drive and its enclosure</h2>
@@ -20,13 +20,15 @@
 <tr><td>Drive</td><td>KingSpec 512 GB M.2 NVMe, PCIe Gen3 x4, 2280. The bridge reports it as "NE-512 2280".</td></tr>
 <tr><td>Enclosure</td><td>UGREEN USB enclosure, Realtek RTL9210 bridge <span class="mono">(0bda:9210, firmware 0x2001)</span>. It was in a Fanxiang from December 2 to 17.</td></tr>
 <tr><td>Link</td><td>USB 10 Gb/s</td></tr>
-<tr><td>Where</td><td>The Wavlink dock's USB hub, behind one Parade hub under the Intel hub <span class="mono">(0x01243000)</span>, sharing the dock's one 10 Gb/s USB link. On the mini's second front USB-C port December 17 to 18; moved back to keep that port free for a random device. Before December 17 it was on the dock's Intel-hub port, which the mirror drive took.</td></tr>
-<tr><td>Volume</td><td>Scratch Disk (APFS, owners disabled). 17 GB used of 512 GB (December 18).</td></tr>
+<tr><td>Where</td><td>A UGREEN USB hub <span class="mono">(Genesys 05e3:0625)</span> on one of the mini's front USB-C ports, since December 20; this drive is <span class="mono">0x02211000</span>. <a href="ssd-backup.html">SSD BACKUP</a> shares the hub and its 10 Gb/s link; the other front port is kept free. On the Wavlink dock's USB hub December 18 to 20, on the mini's front port December 17 to 18, and before that on the dock's Intel-hub port, which the mirror drive took.</td></tr>
+<tr><td>Volume</td><td>Scratch Disk (APFS, owners disabled). 15 GB used of 512 GB (December 20).</td></tr>
 <tr><td>History</td><td>The second of two identical KingSpecs, the mini's Scratch Disk since November 28. The first one went to the <a href="../macbook/scratch-disk.html">MacBook's Ivanky dock</a> on November 27.</td></tr>
 </tbody></table></div>
 </section>
 <section><h2>Measured speed</h2>
-<div class="bars"><div class="bar b-usb"><div class="lab">UGREEN, dock USB hub, one Parade hub down<small>Dec 18, current</small></div><div class="t w"><i style="width:63.0%"></i><span>961 <em>MB/s write</em></span></div><div class="t r"><i style="width:45.3%"></i><span>690 <em>MB/s read</em></span></div></div>
+<div class="bars"><div class="bar b-usb"><div class="lab">UGREEN, USB hub on the mini's front USB-C<small>Dec 20, current</small></div><div class="t w"><i style="width:65.9%"></i><span>1,004 <em>MB/s write</em></span></div><div class="t r"><i style="width:60.2%"></i><span>917 <em>MB/s read</em></span></div></div>
+<div class="bar b-usb"><div class="lab">UGREEN, mini front USB-C, no hub<small>Dec 20</small></div><div class="t w"><i style="width:67.4%"></i><span>1,028 <em>MB/s write</em></span></div><div class="t r"><i style="width:64.2%"></i><span>979 <em>MB/s read</em></span></div></div>
+<div class="bar b-usb"><div class="lab">UGREEN, dock USB hub, one Parade hub down<small>Dec 18</small></div><div class="t w"><i style="width:63.0%"></i><span>961 <em>MB/s write</em></span></div><div class="t r"><i style="width:45.3%"></i><span>690 <em>MB/s read</em></span></div></div>
 <div class="bar b-usb"><div class="lab">UGREEN, mini front USB-C<small>Dec 17</small></div><div class="t w"><i style="width:67.2%"></i><span>1,025 <em>MB/s write</em></span></div><div class="t r"><i style="width:62.8%"></i><span>957 <em>MB/s read</em></span></div></div>
 <div class="bar b-usb"><div class="lab">Fanxiang, same front port<small>Dec 17, reads capped</small></div><div class="t w"><i style="width:67.7%"></i><span>1,032 <em>MB/s write</em></span></div><div class="t r"><i style="width:21.8%"></i><span>332 <em>MB/s read</em></span></div></div>
 <div class="bar b-usb"><div class="lab">Fanxiang, dock Intel-hub port<small>Dec 2</small></div><div class="t w"><i style="width:64.0%"></i><span>976 <em>MB/s write</em></span></div><div class="t r"><i style="width:59.0%"></i><span>900 <em>MB/s read</em></span></div></div>
@@ -34,13 +36,14 @@
 <div class="bar b-usb"><div class="lab">UGREEN, mini front USB-C<small>Nov 28</small></div><div class="t w"><i style="width:67.7%"></i><span>1,032 <em>MB/s write</em></span></div><div class="t r"><i style="width:64.6%"></i><span>985 <em>MB/s read</em></span></div></div>
 <div class="bar b-usb"><div class="lab">UGREEN, dock orange USB-A<small>Nov 28, two Parade hubs down</small></div><div class="t w"><i style="width:62.5%"></i><span>953 <em>MB/s write</em></span></div><div class="t r"><i style="width:17.8%"></i><span>271 <em>MB/s read</em></span></div></div></div>
 <p class="note-t">fio, 8 GB direct I/O, median of three. The bar scale ends at 1,250 MB/s, the ceiling of a 10 Gb/s USB link. No errors in any run.</p>
-<div class="scroll"><table class=""><thead><tr><th>Small random I/O</th><th>UGREEN, dock hub, Dec 18</th><th>UGREEN, front port, Dec 17</th><th>Fanxiang, dock, Dec 2</th></tr></thead><tbody>
-<tr><td>4k read, queue depth 32</td><td>39.9k IOPS</td><td>40.4k IOPS</td><td>40.5k IOPS</td></tr>
-<tr><td>4k read, queue depth 1</td><td>5.3k IOPS</td><td>5.7k IOPS</td><td>5.5k IOPS</td></tr>
-<tr><td>4k 70/30 mix, queue depth 32</td><td>14.1k / 6.1k IOPS</td><td>14.8k / 6.4k IOPS</td><td>14.6k / 6.3k IOPS</td></tr>
+<div class="scroll"><table class=""><thead><tr><th>Small random I/O</th><th>Front-port hub, Dec 20</th><th>Dock hub, Dec 18</th><th>Front port, Dec 17</th></tr></thead><tbody>
+<tr><td>4k read, queue depth 32</td><td>40.7k IOPS</td><td>39.9k IOPS</td><td>40.4k IOPS</td></tr>
+<tr><td>4k read, queue depth 1</td><td>5.9k IOPS</td><td>5.3k IOPS</td><td>5.7k IOPS</td></tr>
+<tr><td>4k 70/30 mix, queue depth 32</td><td>14.6k / 6.3k IOPS</td><td>14.1k / 6.1k IOPS</td><td>14.8k / 6.4k IOPS</td></tr>
 </tbody></table></div>
 <p>On December 17 it moved to the mini's front port, the fastest spot, to free the dock's 30 W port for the mirror drive. In its Fanxiang there, reads stuck near 330 MB/s on every pass, in either plug orientation, while writes were fine. In the older UGREEN (a different firmware on the same Realtek chip) the same port read at full speed, and SSD BACKUP's Fanxiang also reads at full speed on the other front port. So the cap came from the Fanxiang's firmware on that one port, not the port or the drive. On the dock's orange USB-A ports, two hubs down, reads stuck near 270 MB/s.</p>
 <p>On the evening of December 18 it went back to the dock, one Parade hub down, to keep a front USB-C port free. Writes barely moved (961 MB/s against 1,025); reads dropped about 28% (690 against 957), from sharing the dock's one 10 Gb/s USB link and the extra hub hop. Plenty for rips and encodes.</p>
+<p>On December 20 it moved to a small UGREEN USB hub on the mini's front port, beside SSD BACKUP, which keeps the other front port free and gets most of the speed back. Straight on the port that morning it read 1,028 / 979 MB/s; behind the hub, 1,004 / 917, about 2% and 6% less. The two drives share the hub's 10 Gb/s link, so they only slow each other when both are busy, and SSD BACKUP is mostly idle between short hourly backups.</p>
 </section>
 <section><h2>Health</h2>
 <div class="scroll"><table class="spec"><tbody>
@@ -51,7 +54,7 @@
 </tbody></table></div>
 <p class="note-t">Read off the Fanxiang's screen, December 2, 2026. The UGREEN has no screen, and macOS cannot read SMART data through the USB bridge.</p>
 </section>
-<p class="note-t">Read from system_profiler, smartctl and fio on the Mac mini. Checked December 18, 2026.</p>
+<p class="note-t">Read from system_profiler, smartctl and fio on the Mac mini. Checked December 20, 2026.</p>
 <div class="pager"><a href="backup-hdd.html">&larr; Backup</a><a href="../mac-mini.html">All devices</a><a href="ktc-h24t7.html">KTC H24T7 &rarr;</a></div>
 </main>
 <footer>Willard Kramer &middot; New York, NY &middot; <a href="mailto:willardk@gmail.com">willardk@gmail.com</a></footer>
