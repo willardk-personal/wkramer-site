@@ -101,7 +101,7 @@ D = []  # device pages, in pager order
 D.append(dict(
     slug="wavlink-dock", name="Wavlink WL-UTD58", em="Thunderbolt 5 dock", group="Dock", bus="tb", spd="40 Gb/s uplink",
     card="Self-powered Thunderbolt 5 dock. Carries both NVMe drives, the 8 TB mirror drive, a LAN adapter and the Blu-ray burner on one cable.",
-    lede="The one cable that carries almost everything. A self-powered Thunderbolt 5 dock on the mini's port R2, with both drive enclosures on two of its Thunderbolt ports and the 8 TB mirror drive on the front 30 W one.",
+    lede="The one cable that carries almost everything. A self-powered Thunderbolt 5 dock on the mini's port R2, with both drive enclosures on two of its Thunderbolt ports and the 8 TB mirror drive on the front one.",
     path=[MINI, UPLINK, ("node", "Wavlink WL-UTD58", "USB4 v2 mode · fw 64.64", "me")],
     stats=[("40", "Gb/s", "link to the mini"), ("~4.0", "GB/s", "combined drive ceiling"), ("3.8", "GB/s", "each NVMe drive, alone"), ("5", "", "devices it serves")],
     body=[
@@ -120,11 +120,11 @@ D.append(dict(
         sec("What is plugged into it", table(["Dock port", "Device", "Link", "Carried by"], [
             ("Thunderbolt", '<a href="media.html">Media</a> · Crucial P310 in an ACASIS enclosure (since December 12)', "40 Gb/s", "Thunderbolt"),
             ("Thunderbolt", '<a href="data.html">DATA</a> · Samsung 990 PRO in a Mokin enclosure', "40 Gb/s USB4", "Thunderbolt"),
-            ("Thunderbolt (front, 30 W)", '<a href="mirror-drive.html">Mirror drive</a> · Seagate One Touch 8 TB, bus-powered (since December 18)', "5 Gb/s USB 3, over USB4", "USB 3 hub, straight on the Intel hub"),
+            ("Thunderbolt (front, 30 W)", '<a href="mirror-drive.html">Mirror drive</a> · Seagate Expansion Desk 8 TB, on its own power supply (since December 20)', "5 Gb/s USB 3, over USB4", "USB 3 hub, straight on the Intel hub"),
             ("USB 3 hub", '<a href="lan-adapter.html">Realtek 2.5G LAN</a>', "5 Gb/s", "USB 3 hub"),
             ("USB 2 side", '<a href="blu-ray.html">Blu-ray burner</a>', "480 Mb/s", "USB 2 hub"),
         ]),
-            '<p class="note-t">The dock\'s four USB-A ports are rated 10 Gb/s each, but everything USB shares one 10 Gb/s link inside the dock: the mirror drive, the LAN adapter and the Blu-ray burner. The front 30 W port is the only one with power to spare (5 V / 3 A; the USB-A ports allocate 4.5 W), so since December 18 it runs the bus-powered 8 TB mirror drive. Until then it was the charging spot for the iPad mini or iPhone, which picked its full 30 W (15 V / 2 A over USB-C PD). The Scratch Disk spent December 17 and 18 on the mini\'s own front USB-C port, came back to this hub on the evening of December 18 so one front port stays free, and on December 20 left for a USB hub on the mini\'s front port, beside SSD BACKUP; the Backup hard drive, back on this hub briefly, was retired on December 18.</p>'),
+            '<p class="note-t">The dock\'s four USB-A ports are rated 10 Gb/s each, but everything USB shares one 10 Gb/s link inside the dock: the mirror drive, the LAN adapter and the Blu-ray burner. The front 30 W port carries the 8 TB mirror drive, which has its own power supply. Until December 18 that port was the charging spot for the iPad mini or iPhone, which picked its full 30 W (15 V / 2 A over USB-C PD). The Scratch Disk spent December 17 and 18 on the mini\'s own front USB-C port, came back to this hub on the evening of December 18 so one front port stays free, and on December 20 left for a USB hub on the mini\'s front port, beside SSD BACKUP; the Backup hard drive, back on this hub briefly, was retired on December 18.</p>'),
         sec("One shared uplink", '<p>Everything behind the dock shares the single 40 Gb/s link to the mini. Run alone, each NVMe drive reads about 3.8 GB/s. Run together, they split a ceiling of about 4 GB/s.</p>',
             bars([
                 ("DATA alone", "990 PRO", 3669, 3835, "tb"),
@@ -263,37 +263,37 @@ D.append(dict(
 
 # ---------------------------------------------------------------- Mirror drive
 D.append(dict(
-    slug="mirror-drive", checked="December 19, 2026", name="Mirror drive", em="Seagate One Touch 8 TB", group="Storage", bus="usb5", spd="5 Gb/s USB",
-    card="Seagate One Touch 8 TB hard drive (a CMR SkyHawk inside) on the dock's front 30 W port. Nightly copies of Media, the home folder and DATA.",
-    lede="The second copy of what Time Machine leaves out. A bus-powered Seagate One Touch 8 TB hard drive on the Wavlink's front 30 W port, filled every night at 03:30 by a mirror script. Set up December 18, 2026.",
-    path=[MINI, UPLINK, DOCK, ("wire", "front 30 W port · 5 Gb/s", "usb5"), ("node", "Seagate One Touch 8 TB", "three mirror volumes", "me")],
-    stats=[("170", "MB/s", "read"), ("118", "MB/s", "write"), ("1.45", "TB", "used of 8 TB"), ("03:30", "", "every night")],
+    slug="mirror-drive", checked="December 22, 2026", name="Mirror drive", em="Seagate Expansion Desk 8 TB", group="Storage", bus="usb5", spd="5 Gb/s USB",
+    card="Seagate Expansion Desk 8 TB hard drive with its own power supply, on the dock. Nightly copies of Media, the home folder and DATA.",
+    lede="The second copy of what Time Machine leaves out. A Seagate Expansion Desk 8 TB hard drive on the Wavlink dock, with its own power supply, filled every night at 03:30 by a mirror script. Set up December 20, 2026.",
+    path=[MINI, UPLINK, DOCK, ("wire", "front port · 5 Gb/s", "usb5"), ("node", "Seagate Expansion Desk 8 TB", "three mirror volumes", "me")],
+    stats=[("174", "MB/s", "read, mirrored files"), ("68", "MB/s", "write"), ("1.64", "TB", "used of 8 TB"), ("03:30", "", "every night")],
     body=[
         sec("The drive", spec([
-            ("Drive", 'Seagate One Touch 8 TB portable hard drive <span class="mono">(0bc2:20ae)</span>, bus-powered'),
-            ("Inside", 'Seagate SkyHawk <span class="mono">ST8000VX009</span>: CMR (not SMR), 5400 rpm, 256 MB cache, rated 180 TB of writes a year. A surveillance drive, tuned for steady streaming writes at low power'),
-            ("Link", 'USB 5 Gb/s, the drive\'s maximum, on the dock\'s front 30 W Thunderbolt port, straight on its Intel USB hub <span class="mono">(0x01210000)</span>'),
-            ("Why that port", "It is the dock's only port with power to spare (5 V / 3 A). The USB-A ports allocate 4.5 W, too little for a bus-powered hard drive."),
-            ("Layout", "One APFS container with three case-insensitive, FileVault-encrypted volumes sharing its space. 6.6 TB still free. Spotlight off."),
+            ("Drive", 'Seagate Expansion Desk 8 TB desktop hard drive <span class="mono">(0bc2:20aa)</span>'),
+            ("Power", "Its own power supply. It does not draw from the dock."),
+            ("Recording", "SMR (shingled). The USB bridge hides the model number of the drive inside."),
+            ("Link", 'USB 5 Gb/s on the dock\'s front Thunderbolt port, straight on its Intel USB hub <span class="mono">(0x01210000)</span>'),
+            ("Layout", "One APFS container with three case-insensitive, FileVault-encrypted volumes sharing its space. 6.36 TB still free."),
             ("Job", "Nightly copies, not Time Machine"),
         ])),
         sec("The three volumes", table(["Volume", "Copy of", "Used", "Limit"], [
-            ("Media Mirror", '<a href="media.html">Media</a>', "1.22 TB", "none"),
-            ("Home Mirror", "The home folder, with the Photos and Music libraries", "39 GB", "750 GB quota"),
-            ("DATA Mirror", '<a href="data.html">DATA</a>, with the Parallels and UTM VMs', "188 GB", "none"),
+            ("Media Mirror", '<a href="media.html">Media</a>', "1.40 TB", "none"),
+            ("Home Mirror", "The home folder, with the Photos and Music libraries", "46 GB", "none"),
+            ("DATA Mirror", '<a href="data.html">DATA</a>, with the Parallels and UTM VMs', "193 GB", "none"),
         ], num=(2, 3)),
-            '<p class="note-t">Used space December 18, 2026. Only Home Mirror has a quota: the internal drive never grows, while Media and DATA take what they need.</p>'),
+            '<p class="note-t">Used space December 22, 2026.</p>'),
         sec("How it runs", '<p>A launchd job runs a mirror script at 03:30. It goes through a small helper app, Nightly Mirror.app, that has access only to the folders it copies, not Full Disk Access. Files deleted or replaced at the source are kept for 30 days in each mirror\'s <span class="mono">.deleted</span> folder. The home copy leaves out caches and the app data macOS protects (Mail, Messages, Safari, Contacts, app containers, the Chrome profile); <a href="ssd-backup.html">Time Machine</a> covers those. The VMs are copied in a second pass and skipped for the night if their files are open.</p>'
-            '<p>The first full copy ran on December 18 from 11:39 to 14:51, 2 hours 34 minutes of it Media: 1.22 TB at a steady 132 MB/s from start to finish. A night with little to copy takes about 3 minutes. The first run under launchd, at 16:02 that day, finished all three jobs with no errors.</p>'),
+            '<p>The first full copy ran overnight on December 20 to 21 and took 3 hours 45 minutes, 3 hours 2 minutes of it Media: 1.21 TB at an average of 111 MB/s. The next morning every file on Media and DATA was read back and compared by checksum: no differences, nothing missing, no read errors. A night with little to copy takes about 3 minutes.</p>'),
         sec("Measured speed", bars([
-            ("DATA Mirror, empty volume", "Dec 18, 8 GB, alone", 118, 170, "usb5"),
+            ("Mirrored files", "Dec 22, read-only, alone", None, 174, "usb5"),
+            ("New 8 GB test file", "Dec 22, alone", 68, 84, "usb5"),
         ], 625),
-            '<p class="note-t">fio, 8 GB direct I/O, median of three, no errors. The bar scale ends at 625 MB/s, the ceiling of a 5 Gb/s USB link. Random 4k reads: 357 per second at queue depth 32, 130 at queue depth 1. Slow next to the SSDs, as a hard drive is, and fine for a nightly copy.</p>'),
+            '<p class="note-t">fio, 8 GB direct I/O, no errors. Mirrored files: median of three large files already on the drive. Test file: median of three passes, written and read straight back, which this drive does much more slowly. The bar scale ends at 625 MB/s, the ceiling of a 5 Gb/s USB link. Random 4k reads: 246 per second at queue depth 32, 98 at queue depth 1. Slow next to the SSDs, as a hard drive is, and fine for a nightly copy.</p>'),
         sec("Things to know", notes([
-            "macOS cannot read the drive's SMART data through its USB bridge, so there is no health readout.",
-            "Why CMR matters: an SMR drive slows to a crawl on long writes once its cache fills. StorageReview found a SkyHawk ST8000VX009 in its 8 TB One Touch, and this drive's first 1.22 TB copy never slowed, so it behaves like CMR. macOS cannot read the model through the USB bridge to confirm it.",
-            "It is bus-powered from the dock, so it goes offline if the dock disconnects. Eject it before unplugging.",
-            'The <a href="backup-hdd.html">Backup hard drive</a> it replaced is kept unplugged as an archive.',
+            "An SMR drive can slow down on long writes once its cache fills. The nightly copies are usually small, so it rarely matters here.",
+            "It has its own power supply, but its data runs through the dock, so it goes offline if the dock disconnects. Eject it before unplugging.",
+            'The <a href="backup-hdd.html">Backup hard drive</a> is kept unplugged as an archive.',
         ])),
     ]))
 
@@ -587,7 +587,7 @@ hub = "\n".join([
             ("↳ " + L("media", "Media") + " · Crucial P310", "Crucial P310 (QLC)", "PCIe Gen3 x4 (enclosure)", "Gen3 x4, 8 GT/s", OK),
             ("Wavlink → DATA\'s Mokin enclosure", "ASMedia 246x", "40 Gb/s", "40 Gb/s USB4", OK),
             ("↳ " + L("data", "DATA") + " · Samsung 990 PRO" + '<br><span class="sub">FileVault-encrypted</span>', "Samsung 990 PRO", "PCIe Gen4 x4", "Gen4 x4, 16 GT/s", OK),
-            ("Wavlink → " + L("mirror-drive", "Mirror drive") + " · Seagate One Touch 8 TB" + '<br><span class="sub">Front 30 W port, straight on the Intel hub, bus-powered</span>', "Seagate 0bc2:20ae", "5 Gb/s (drive)", "5 Gb/s", OK),
+            ("Wavlink → " + L("mirror-drive", "Mirror drive") + " · Seagate Expansion Desk 8 TB" + '<br><span class="sub">Front port, straight on the Intel hub, own power supply</span>', "Seagate 0bc2:20aa", "5 Gb/s (drive)", "5 Gb/s", OK),
             ("Wavlink → " + L("lan-adapter", "2.5G LAN adapter"), "Realtek RTL8156", "5 Gb/s", "5 Gb/s", OK),
             ("Wavlink → " + L("blu-ray", "Blu-ray burner") + " · LG BU40N", "ASUS External Drive bridge", "USB 2", "480 Mb/s", OK),
             ("Mac mini → " + L("home-network", "home network") + '<br><span class="sub">en0, into the ACASIS 2.5GbE switch</span>', "Built-in 2.5GbE", "2.5 Gb/s", "2500Base-T full duplex", OK),
@@ -600,7 +600,7 @@ hub = "\n".join([
             ("DATA + Media", "together, Nov 23", 4021, 4019, "tb"),
             ("SSD BACKUP · SN350", "read-only, behind the hub, Dec 20", None, 778, "usb"),
             ("Scratch Disk · KingSpec", "alone, behind the hub, Dec 20", 1004, 917, "usb"),
-            ("Mirror drive · One Touch", "alone, hard drive, Dec 18", 118, 170, "usb5"),
+            ("Mirror drive · Expansion Desk", "new file written; mirrored files read, Dec 22", 68, 174, "usb5"),
         ]),
         '<p class="note-t">Each NVMe drive alone gets its full speed; together DATA and Media split the dock\'s ceiling, about 4.0 GB/s each way.</p>'),
     sec("Storage", table(["Volume", "Drive", "Used", "Size", "Temp"], [
@@ -609,8 +609,8 @@ hub = "\n".join([
         (L("data", "DATA"), "Samsung 990 PRO 1 TB, Mokin enclosure, encrypted", "188 GB", "1.0 TB", "39 °C"),
         (L("ssd-backup", "SSD BACKUP"), "WD Green SN350 2 TB, Fanxiang enclosure on the front-port hub, Time Machine (internal drive only)", "114 GB", "2.0 TB", "44 °C"),
         (L("scratch-disk", "Scratch Disk"), "KingSpec 512 GB NVMe, UGREEN enclosure on the front-port hub", "15 GB", "512 GB", "—"),
-        (L("mirror-drive", "Mirror drive"), "Seagate One Touch 8 TB hard drive (SkyHawk, CMR), three mirror volumes", "1.45 TB", "8.0 TB", "—"),
-    ], num=(2, 3, 4)), '<p class="note-t">Used space December 18, temperatures idle. The three NVMe drives inside the Mac and behind the dock show 0% wear and no media errors. USB enclosures don\'t pass SMART through; SSD BACKUP\'s Fanxiang shows temperature and health on its own screen.</p>'),
+        (L("mirror-drive", "Mirror drive"), "Seagate Expansion Desk 8 TB hard drive, own power supply, three mirror volumes", "1.64 TB", "8.0 TB", "—"),
+    ], num=(2, 3, 4)), '<p class="note-t">Used space December 18 (mirror drive December 22), temperatures idle. The three NVMe drives inside the Mac and behind the dock show 0% wear and no media errors. USB enclosures don\'t pass SMART through; SSD BACKUP\'s Fanxiang shows temperature and health on its own screen.</p>'),
     sec("Network", table(["Interface", "Link", "Down", "Up", "Idle ping"], [
         ("en0 · wired", "2.5GbE via the ACASIS switch, default route", "2.10 Gb/s", "2.17 Gb/s", "10.7 ms"),
         ("en1 · Wi-Fi 7", "6 GHz, 160 MHz, 2161 Mb/s link", "670 Mb/s", "980 Mb/s", "15.0 ms"),
@@ -629,7 +629,7 @@ hub = "\n".join([
         ("Internal SSD", "512 GB", "1 TB"),
         ("Thunderbolt", "Thunderbolt 4, 40 Gb/s", "Thunderbolt 5, up to 120 Gb/s"),
     ]), '<p class="note-t">The MacBook Pro is no longer cabled to the mini. It runs from its own dock. See the <a href="macbook-pro.html">MacBook Pro page</a>.</p>'),
-    sec("Desk layout PDFs", '<p class="note-t">Printable layouts of both desks: the mini on December 20, the MacBook on November 27.</p>', '<div class="grid"><a class="card" href="downloads/mac-mini-desk-layout-2026-12-20.pdf"><span class="spd">PDF · Dec 20, 2026</span><b>Mac mini desk layout</b><span>Port diagram, negotiated links, storage and drive speeds.</span><span class="go">Open PDF &rarr;</span></a><a class="card" href="downloads/macbook-pro-desk-layout-2026-11-27.pdf"><span class="spd">PDF · Nov 27, 2026</span><b>MacBook Pro desk layout</b><span>The MacBook on the Ivanky 13-in-1 USB-C dock, its backups and network.</span><span class="go">Open PDF &rarr;</span></a></div>'),
+    sec("Desk layout PDFs", '<p class="note-t">Printable layouts of both desks: the mini on December 22, the MacBook on November 27.</p>', '<div class="grid"><a class="card" href="downloads/mac-mini-desk-layout-2026-12-22.pdf"><span class="spd">PDF · Dec 22, 2026</span><b>Mac mini desk layout</b><span>Port diagram, negotiated links, storage and drive speeds.</span><span class="go">Open PDF &rarr;</span></a><a class="card" href="downloads/macbook-pro-desk-layout-2026-11-27.pdf"><span class="spd">PDF · Nov 27, 2026</span><b>MacBook Pro desk layout</b><span>The MacBook on the Ivanky 13-in-1 USB-C dock, its backups and network.</span><span class="go">Open PDF &rarr;</span></a></div>'),
 ])
 hero = ('<div class="eyebrow">Layout December 20, 2026 · Mac18,5</div>\n'
         '<h1>Mac mini <em>desk setup</em></h1>\n'

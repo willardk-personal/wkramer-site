@@ -1,5 +1,5 @@
 <svg viewBox="0 0 1160 905" role="img" aria-labelledby="dgT">
-        <title id="dgT">Port map: the Mac mini drives both displays, the home network, a UGREEN USB hub on one front USB-C port carrying SSD BACKUP and the Scratch Disk with the other port kept free, and the Wavlink dock, which carries two NVMe SSDs, the 8TB mirror drive on its front 30W port, a LAN adapter and a Blu-ray burner.</title>
+        <title id="dgT">Port map: the Mac mini drives both displays, the home network, a UGREEN USB hub on one front USB-C port carrying SSD BACKUP and the Scratch Disk with the other port kept free, and the Wavlink dock, which carries two NVMe SSDs, the 8TB mirror drive on its front port, a LAN adapter and a Blu-ray burner.</title>
 
         <!-- links -->
         <line x1="97" y1="260" x2="97" y2="148" class="ln l-dp"/>
@@ -34,7 +34,7 @@
         <text x="699" y="248" class="lbl c-tb" text-anchor="middle">40 Gb/s</text>
         <line x1="638" y1="333" x2="760" y2="333" class="ln l-u5"/>
         <text x="699" y="324" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
-        <text x="699" y="352" class="lbl2" text-anchor="middle">front 30W</text>
+        <text x="699" y="352" class="lbl2" text-anchor="middle">front port</text>
         <line x1="638" y1="509" x2="760" y2="509" class="ln l-u5"/>
         <text x="699" y="500" class="lbl c-u5" text-anchor="middle">5 Gb/s</text>
         <line x1="638" y1="585" x2="760" y2="585" class="ln l-u2"/>
@@ -114,8 +114,8 @@
         <text x="460" y="214" class="t2">(TB5 ports, host is TB4)</text>
         <text x="460" y="240" class="t2">Media and DATA, both on</text>
         <text x="460" y="258" class="t2">dock power, no video</text>
-        <text x="460" y="290" class="t2">Front 30W port: the 8TB</text>
-        <text x="460" y="308" class="t2">mirror drive, bus-powered</text>
+        <text x="460" y="290" class="t2">Front port: the 8TB mirror</text>
+        <text x="460" y="308" class="t2">drive, on its own power</text>
 
         <rect x="446" y="470" width="192" height="300" rx="8" class="sub"/>
         <text x="460" y="496" class="t1">USB hub · 10 Gb/s</text>
@@ -135,8 +135,8 @@
         <text x="774" y="272" class="t2">Working drive, VMs, encrypted · Mokin 246x · Gen4 x4</text>
 
         <rect x="760" y="302" width="385" height="62" rx="8" class="node"/>
-        <text x="774" y="328" class="t1">Seagate One Touch 8TB · Mirror</text>
-        <text x="774" y="348" class="t2">Media, Home, DATA mirrors · nightly 03:30 · SkyHawk CMR inside</text>
+        <text x="774" y="328" class="t1">Seagate Expansion Desk 8TB · Mirror</text>
+        <text x="774" y="348" class="t2">Media, Home, DATA mirrors · nightly 03:30 · own power supply</text>
 
         <rect x="760" y="478" width="385" height="62" rx="8" class="node"/>
         <text x="774" y="504" class="t1">Realtek 2.5G USB LAN</text>
