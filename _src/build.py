@@ -573,7 +573,7 @@ hub = "\n".join([
         ("Model", "Mac mini (Mac18,5), 2026"),
         ("Chip", "Apple M6: 12-core CPU (2 Super, 4 Performance, 6 Efficiency), 12-core GPU"),
         ("Memory and storage", "16 GB, 512 GB internal SSD (236 GB used)"),
-        ("Software", "macOS 27.2.1"),
+        ("Software", "macOS 27.3.1"),
         ("Back ports", "3 Thunderbolt 4 (R1 second monitor, R4 main monitor, R2 dock), HDMI (free), 2.5 Gb Ethernet"),
         ("Front ports", "2 USB-C at 10 Gb/s (a UGREEN USB hub with SSD BACKUP and the Scratch Disk; the other kept free for a random device), headphone jack"),
         ("Wireless", "Wi-Fi 7, Bluetooth 6. MX Keys S keyboard and MX Anywhere 3S mouse over Bluetooth."),
