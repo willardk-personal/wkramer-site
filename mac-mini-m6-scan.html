@@ -1,5 +1,8 @@
-<title>Mac mini M6 Scan</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac mini M6 scan, October 2026 · Willard Kramer</title>
+<meta name="description" content="Archived scan of the Mac mini M6 from October 19, 2026: attached devices, link speeds and Thunderbolt troubleshooting.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: one column of numbered figure plates, a status block up top, a command appendix at the end. */
@@ -19,7 +22,7 @@
   --fg:#1b1c20; --dim:#5c5f68; --faint:#8a8d96; --accent:#c4501a; --ok:#2e8550; --warn:#9a6a10; --bad:#b23b33; color-scheme:light }
 
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);
   padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1060px;margin:0 auto;display:grid;gap:28px}
 header{display:grid;gap:6px}
@@ -134,9 +137,12 @@ pre .cm{color:var(--faint)}
 }
 @media (max-width:460px){ .back,.front{grid-template-columns:repeat(2,minmax(0,1fr))} }
 </style>
+</head><body>
 
 <div class="wrap">
 
+<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;"><a style="color:inherit" href="index.html">Home</a><a style="color:inherit" href="mac-mini.html">&larr; Mac mini setup</a></nav>
+<p class="note" style="margin:0">Archived snapshot from October 19, 2026. The setup has changed a lot since; the <a style="color:inherit" href="mac-mini.html">Mac mini page</a> shows the current one.</p>
 <header>
   <h1>Mac mini · Apple M6</h1>
   <div class="meta"><span>Mac18,5</span><span>macOS 27.0.1 (26A434)</span><span>rescanned 2026-10-19 20:44</span><span>rebooted 19:57</span></div>
@@ -385,3 +391,4 @@ ioreg -l | grep -i overcurrent</pre>
 </section>
 
 </div>
+</body></html>

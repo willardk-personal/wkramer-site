@@ -40,22 +40,23 @@ h1, h2, nav.tabs a { font-stretch: 110%; }
 .site-mast .brand { font: 700 18px var(--font-display); font-stretch: 112%; margin-right: auto; color: var(--ink-fg); letter-spacing: .01em; }
 .site-mast a[aria-current="page"] { color: var(--ink-fg); font-weight: 600; box-shadow: 0 2px 0 var(--accent); }
 .byline { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
-footer a { color: inherit; }
+footer a, .top .eyebrow a { color: inherit; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0 0 10px; }
 </style>'''
 s = swap(s, '</style>', extra_css)
 nav = ('<div class="site-mast gutter"><div class="wrap">'
        '<a class="brand" href="../index.html">Willard Kramer</a>'
-       '<a href="../index.html">About</a><a href="../mac-mini.html">Mac mini setup</a>'
+       '<a href="../index.html">Home</a><a href="../mac-mini.html">Mac mini setup</a>'
        '<a href="../macbook-pro.html">Mac Work Book Pro</a><a href="../dev-env.html">Dev environment</a>'
        '<a href="../articles.html" aria-current="page">Articles</a></div></div>\n')
 s = swap(s, '<header class="top gutter">', nav + '<header class="top gutter">')
 s = swap(s, '    <span class="eyebrow">1987 → 2026</span>\n    <h1>From Amiga to M6</h1>\n',
-            '    <span class="eyebrow">Article · 1987 → 2026</span>\n    <h1>From Amiga to M6</h1>\n'
+            '    <span class="eyebrow"><a href="../index.html">Home</a> / <a href="../articles.html">Articles</a> / 1987 → 2026</span>\n    <h1>From Amiga to M6</h1>\n'
             '    <span class="byline">Willard Kramer · November 16, 2026</span>\n')
 s = swap(s, '<p>In 1987 the Amiga 2000 spread its computer',
             '<p>I owned an Amiga 2000 with an A2088 XT Bridgeboard. In 1987 that machine spread its computer')
 s = swap(s, '<footer class="gutter"><div class="wrap">Compiled Nov 16, 2026. Prices change daily; check the store before buying.</div></footer>',
-            '<footer class="gutter"><div class="wrap">Compiled November 16, 2026. Prices change daily; check the store before buying.<br>'
+            '<footer class="gutter"><div class="wrap"><p class="foot-nav"><a href="../articles.html">&larr; All articles</a><a href="../index.html">Home</a></p>Compiled November 16, 2026. Prices change daily; check the store before buying.<br>'
             'Willard Kramer &middot; New York, NY &middot; <a href="mailto:willardk@gmail.com">willardk@gmail.com</a></div></footer>')
 desc = ("How the Amiga 2000's board of separate chips and its A2088 PC-on-a-card became one Apple M6 die, "
         "with side-by-side comparisons of the M6 and M5 MacBooks and the iPad Pro.")
@@ -63,7 +64,7 @@ title_end = s.index('</title>') + len('</title>')
 head = s[:title_end].replace('<title>From Amiga to M6</title>', '<title>From Amiga to M6 · Willard Kramer</title>')
 s = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
      '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-     + head + f'<meta name="description" content="{desc}">\n'
+     + head + f'<meta name="description" content="{desc}">\n<link rel="icon" href="../favicon.svg" type="image/svg+xml">\n'
      + s[title_end:])
 # close head before the masthead
 s = s.replace('</style>\n\n<div class="site-mast', '</style>\n</head><body>\n<div class="site-mast', 1)

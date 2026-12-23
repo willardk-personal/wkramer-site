@@ -120,6 +120,7 @@ ul.notes{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;m
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 13.5px var(--mono)}
 .pager a{text-decoration:none;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg)}
 .pager a:hover{border-color:var(--hue)}
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:10px;max-width:none}
 footer{border-top:1px solid var(--line);padding-block:20px 40px;color:var(--muted);font-size:14px}
 
 /* wiring diagram (hub page) */

@@ -27,7 +27,7 @@ D.append(dict(
             ("Power", "It came with a 20 W adapter, which isn't used. It runs from the same Mokin 140 W smart charger as the MacBook, which shows the power draw."),
             ("USB 3 inside", 'VIA <span class="mono">2109:0822</span> at 10 Gb/s, feeding a VIA <span class="mono">2109:0817</span> at 5 Gb/s'),
             ("USB 2 inside", 'VIA <span class="mono">2822</span> → VIA <span class="mono">2817</span>, plus two Genesys <span class="mono">05e3:0608</span> hubs, at 480 Mb/s'),
-            ("History", 'The same unit sat under the <a href="mac-mini.html">Mac mini</a> until early November, with the Scratch Disk in its M.2 slot. Since November 27 that drive is back in the slot, now on the MacBook.'),
+            ("History", 'The same unit sat under the <a href="../mac-mini.html">Mac mini</a> until early November, with the Scratch Disk in its M.2 slot. Since November 27 that drive is back in the slot, now on the MacBook.'),
         ]),
             '<p class="note-t">Port list from the Ivanky product listing. Everything else is what macOS reported on November 27.</p>'),
         sec("Its ports, and what is in them", table(["Port", "Rated", "In use"], [
@@ -96,14 +96,14 @@ D.append(dict(
             ("Link", "USB 10 Gb/s, shared with everything else on the dock. With the slot empty the bridge showed 480 Mb/s."),
             ("Volume", "Scratch Disk (APFS). 30 GiB used of 477 GiB (November 27). SMART isn't readable through the USB bridge."),
             ("Job", "Claude's temporary files and working copies on the MacBook, so the internal SSD stays clear."),
-            ("Before", 'Until November 27 it was the <a href="../mac-mini.html">Mac mini</a>\'s Scratch Disk, in a Ugreen USB enclosure on the Wavlink dock. Earlier still it sat in this same Ivanky slot when the dock was under the mini.'),
+            ("Before", 'Until November 27 it was the <a href="../mac-mini.html">Mac mini</a>\'s Scratch Disk, in a UGREEN USB enclosure on the Wavlink dock. Earlier still it sat in this same Ivanky slot when the dock was under the mini.'),
         ])),
         sec("Measured speed", bars([
             ("Ivanky M.2 slot", "MacBook, Nov 27, 4 GiB, one run", 814, 781, "usb"),
-            ("Ugreen enclosure, Wavlink USB-A", "Mac mini, Nov 23, 8 GB, median of 3", 768, 692, "usb"),
-            ("Ugreen enclosure, Wavlink Thunderbolt port", "Mac mini, Nov 13, 8 GB", 787, 752, "usb"),
+            ("UGREEN enclosure, Wavlink USB-A", "Mac mini, Nov 23, 8 GB, median of 3", 768, 692, "usb"),
+            ("UGREEN enclosure, Wavlink Thunderbolt port", "Mac mini, Nov 13, 8 GB", 787, 752, "usb"),
         ], 1250),
-            '<p class="note-t">The MacBook run wrote a 4 GiB file flushed with F_FULLFSYNC, then read it with the page cache bypassed. The Mac mini runs used fio with direct I/O, so they are close but not identical tests. The bar scale ends at 1,250 MB/s, the ceiling of a 10 Gb/s USB link. A second, identical KingSpec arrives November 28 to compare the M.2 slot against a 10 Gb/s enclosure, both on a MacBook port and on the dock.</p>'),
+            '<p class="note-t">The MacBook run wrote a 4 GiB file flushed with F_FULLFSYNC, then read it with the page cache bypassed. The Mac mini runs used fio with direct I/O, so they are close but not identical tests. The bar scale ends at 1,250 MB/s, the ceiling of a 10 Gb/s USB link. A second, identical KingSpec is the Mac mini\'s <a href="../devices/scratch-disk.html">Scratch Disk</a> since November 28.</p>'),
     ]))
 
 # ---------------------------------------------------------------- Seagate
@@ -205,7 +205,7 @@ D.append(dict(
 names = {d["slug"]: d["name"] for d in D}
 for i, d in enumerate(D):
     prev, nxt = D[i - 1], D[(i + 1) % len(D)]
-    hero = (f'<div class="eyebrow"><a href="../macbook-pro.html">Mac Work Book Pro</a> / {d["group"]} / <b>{d["spd"]}</b></div>\n'
+    hero = (f'<div class="eyebrow"><a href="../index.html">Home</a> / <a href="../macbook-pro.html">Mac Work Book Pro</a> / {d["group"]} / <b>{d["spd"]}</b></div>\n'
             f'<h1>{d["name"]} <em>{d["em"]}</em></h1>\n<p class="lede">{d["lede"]}</p>\n{path(d["path"])}\n{stats(d["stats"])}')
     pager = (f'<div class="pager"><a href="{prev["slug"]}.html">&larr; {prev["name"]}</a>'
              f'<a href="../macbook-pro.html">All devices</a><a href="{nxt["slug"]}.html">{nxt["name"]} &rarr;</a></div>')
@@ -346,7 +346,7 @@ hub = "\n".join([
         ("Dock", "Ivanky 13-in-1, USB-C at 10 Gb/s", "Wavlink WL-UTD58, Thunderbolt 5 at 40 Gb/s"),
     ]), '<p class="note-t">"Performance" is the lower of two tiers on the M5 Pro but the middle of three on the M6.</p>'),
 ])
-hero = (f'<div class="eyebrow">Read {READ} · Mac17,9</div>\n'
+hero = (f'<div class="eyebrow"><a href="index.html">Home</a> / Read {READ} · Mac17,9</div>\n'
         '<h1>Mac Work Book <em>Pro*</em></h1>\n'
         '<p class="lede">An Apple M5 Pro MacBook Pro with 48 GB of memory at the home desk. One USB-C cable to the Ivanky dock carries a monitor, both backup drives, the Scratch Disk, the wired network adapter and the camera; the second monitor is on the MacBook\'s own HDMI port, and a Mokin 140 W charger powers it all.</p>\n'
         '<p class="lede" style="font-size:14px">* I wish I owned this. Alas, it\'s on loan from work.</p>\n'

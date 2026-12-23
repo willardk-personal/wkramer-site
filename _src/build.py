@@ -10,15 +10,17 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 
 def page(path, title, desc, bus, hero, main, one=True, cur="mac-mini.html"):
     p = "../" if "/" in path else ""
-    links = [("index.html", "About"), ("mac-mini.html", "Mac mini setup"), ("macbook-pro.html", "Mac Work Book Pro"), ("dev-env.html", "Dev environment"), ("articles.html", "Articles")]
+    links = [("index.html", "Home"), ("mac-mini.html", "Mac mini setup"), ("macbook-pro.html", "Mac Work Book Pro"), ("dev-env.html", "Dev environment"), ("articles.html", "Articles")]
     nav = (f'<nav><a class="brand" href="{p}index.html">Willard Kramer</a>'
            + "".join(f'<a href="{p}{h}"{' aria-current="page"' if h == cur else ""}>{t}</a>' for h, t in links) + "</nav>")
+    up = f'<a href="{p}{cur}">{dict(links)[cur]}</a>' if p else ""
     out = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{html.escape(desc, quote=True)}">
 {FONTS}
 <link rel="stylesheet" href="{p}site.css">
-</head><body class="b-{bus}">
+<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
+</head><body class="b-{bus}" id="top">
 <div class="mast{' one' if one else ''}"><div class="wrap">
 {nav}
 <div class="hero">
@@ -27,7 +29,7 @@ def page(path, title, desc, bus, hero, main, one=True, cur="mac-mini.html"):
 <div class="wrap"><main>
 {main}
 </main>
-<footer>Willard Kramer &middot; New York, NY &middot; <a href="mailto:willardk@gmail.com">willardk@gmail.com</a></footer>
+<footer><p class="foot-nav"><a href="{p}index.html">Home</a>{up}<a href="#top">Back to top</a></p>Willard Kramer &middot; New York, NY &middot; <a href="mailto:willardk@gmail.com">willardk@gmail.com</a></footer>
 </div></body></html>
 '''
     f = ROOT / path
@@ -99,11 +101,11 @@ D = []  # device pages, in pager order
 
 # ---------------------------------------------------------------- Wavlink
 D.append(dict(
-    slug="wavlink-dock", name="Wavlink WL-UTD58", em="Thunderbolt 5 dock", group="Dock", bus="tb", spd="40 Gb/s uplink",
+    slug="wavlink-dock", checked="December 22, 2026", name="Wavlink WL-UTD58", em="Thunderbolt 5 dock", group="Dock", bus="tb", spd="40 Gb/s uplink",
     card="Self-powered Thunderbolt 5 dock. Carries both NVMe drives, the 8 TB mirror drive, a LAN adapter and the Blu-ray burner on one cable.",
     lede="The one cable that carries almost everything. A self-powered Thunderbolt 5 dock on the mini's port R2, with both drive enclosures on two of its Thunderbolt ports and the 8 TB mirror drive on its USB side.",
     path=[MINI, UPLINK, ("node", "Wavlink WL-UTD58", "USB4 v2 mode · fw 64.64", "me")],
-    stats=[("40", "Gb/s", "link to the mini"), ("~4.0", "GB/s", "combined drive ceiling"), ("3.8", "GB/s", "each NVMe drive, alone"), ("5", "", "devices it serves")],
+    stats=[("40", "Gb/s", "link to the mini"), ("~4.0", "GB/s", "combined drive ceiling"), ("3.8", "GB/s", "DATA read, alone"), ("5", "", "devices it serves")],
     body=[
         sec("What it is", spec([
             ("Model", "Wavlink WL-UTD58 Rev.b Thunderbolt 5 Dock"),
@@ -126,7 +128,7 @@ D.append(dict(
             ("USB 2 side", '<a href="blu-ray.html">Blu-ray burner</a>', "480 Mb/s", "USB 2 hub"),
         ]),
             '<p class="note-t">The dock\'s four USB-A ports are rated 10 Gb/s each, but everything USB shares one 10 Gb/s link inside the dock: the mirror drive, the LAN adapter and the Blu-ray burner. The front 30 W port is free since December 22, when the <a href="mirror-drive.html">mirror drive</a> moved from it to a USB-A port. Until December 18 that port was the charging spot for the iPad mini or iPhone, which picked its full 30 W (15 V / 2 A over USB-C PD). The Scratch Disk spent December 17 and 18 on the mini\'s own front USB-C port, came back to this hub on the evening of December 18 so one front port stays free, and on December 20 left for a USB hub on the mini\'s front port, beside SSD BACKUP; the Backup hard drive, back on this hub briefly, was retired on December 18.</p>'),
-        sec("One shared uplink", '<p>Everything behind the dock shares the single 40 Gb/s link to the mini. Run alone, each NVMe drive reads about 3.8 GB/s. Run together, they split a ceiling of about 4 GB/s.</p>',
+        sec("One shared uplink", '<p>Everything behind the dock shares the single 40 Gb/s link to the mini. Run alone, DATA reads about 3.8 GB/s, and Media about 3.2 GB/s in its current ACASIS enclosure. Run together, the two split a ceiling of about 4 GB/s.</p>',
             bars([
                 ("DATA alone", "990 PRO", 3669, 3835, "tb"),
                 ("Media alone", "P310", 2972, 3816, "tb"),
@@ -134,7 +136,7 @@ D.append(dict(
                 ("Media, both at once", "P310", 1788, 2008, "tb"),
                 ("Dock total", "two drives together", 4021, 4019, "tb"),
             ]),
-            '<p class="note-t">fio, 8 GB direct I/O, median of three, November 23, 2026. No errors. With no display on it, the dock has topped out near 4 GB/s in every run: 4006 MB/s write and 4020 read on November 22, 4055 and 4059 on November 20 with the Scratch Disk added, and 3770 and 3870 on November 7.</p>'),
+            '<p class="note-t">fio, 8 GB direct I/O, median of three, November 23, 2026, when Media was still in its Mokin enclosure (alone in the ACASIS since December 12: 2,534 MB/s write, 3,162 read). No errors. With no display on it, the dock has topped out near 4 GB/s in every run: 4006 MB/s write and 4020 read on November 22, 4055 and 4059 on November 20 with the Scratch Disk added, and 3770 and 3870 on November 7.</p>'),
         sec("Why the dock is here", '<p>The mini runs one bus-powered NVMe enclosure reliably, not two. On October 19 I tried every arrangement of the two enclosures on the mini\'s own ports:</p>',
             table(["Setup", "Result"], [
                 ("Mokin first, ACASIS second", "ACASIS fell back to USB 10 Gb/s and its drive ran at about 950 MB/s. A new cable and a reboot did not help."),
@@ -147,18 +149,18 @@ D.append(dict(
 
 # ---------------------------------------------------------------- Media
 D.append(dict(
-    slug="media", name="Media", em="Crucial P310 2 TB", group="Storage", bus="tb", spd="40 Gb/s · Gen3 x4",
+    slug="media", checked="December 18, 2026", name="Media", em="Crucial P310 2 TB", group="Storage", bus="tb", spd="40 Gb/s · Gen3 x4",
     card="Crucial P310 2 TB in an ACASIS enclosure with a fan. The Plex and Apple TV streaming source.",
     lede="The streaming library. A Crucial P310 2 TB NVMe drive in an ACASIS TBU405Pro enclosure with a fan, behind the Wavlink dock. It moved there from a fanless Mokin USB4 enclosure on December 12, after reaching 77 °C the night before.",
     path=[MINI, UPLINK, DOCK, ("wire", "40 Gb/s", "tb"), ("node", "ACASIS enclosure", "TBU405Pro, with a fan", None), ("wire", "PCIe Gen3 x4", "tb"), ("node", "Crucial P310 2 TB", "volume Media", "me")],
-    stats=[("3,162", "MB/s", "read, alone"), ("2,534", "MB/s", "write, alone"), ("934", "GB", "used of 2 TB"), ("30", "°C", "idle")],
+    stats=[("3,162", "MB/s", "read, alone"), ("2,534", "MB/s", "write, alone"), ("1.21", "TB", "used of 2 TB"), ("30", "°C", "idle")],
     body=[
         sec("The drive and its enclosure", spec([
             ("Drive", 'Crucial P310 2 TB <span class="mono">(CT2000P310SSD8)</span>, QLC flash, firmware VACR011'),
             ("Drive link", "PCIe Gen3, 4 lanes, 8 GT/s, the ACASIS limit (Gen4 in the Mokin)"),
             ("Enclosure", "ACASIS TBU405Pro, with a fan, since December 12. Before that a fanless Mokin USB4 enclosure (ASMedia 246x, firmware 4b.29), now a spare."),
             ("Enclosure link", "40 Gb/s, on the Wavlink Thunderbolt port the Mokin used"),
-            ("Volume", "Media (APFS), formerly EXTERNAL-2TB. 934 GB used, 1.07 TB free."),
+            ("Volume", "Media (APFS), formerly EXTERNAL-2TB. 1.21 TB used of 2.0 TB (December 18)."),
             ("Job", "Source for Plex and Apple TV streaming. A 4K remux needs about 12 MB/s."),
         ])),
         sec("Measured speed", bars([
@@ -184,7 +186,7 @@ D.append(dict(
 
 # ---------------------------------------------------------------- DATA
 D.append(dict(
-    slug="data", name="DATA", em="Samsung 990 PRO 1 TB", group="Storage", bus="tb", spd="40 Gb/s · Gen4 x4",
+    slug="data", checked="December 18, 2026", name="DATA", em="Samsung 990 PRO 1 TB", group="Storage", bus="tb", spd="40 Gb/s · Gen4 x4",
     card="Samsung 990 PRO 1 TB in a fanless Mokin USB4 enclosure. The fastest drive here for small random work.",
     lede="The working drive. A Samsung 990 PRO 1 TB in a fanless Mokin USB4 enclosure, on a dock port next to Media's ACASIS. FileVault-encrypted since December 11. It moved there from an ACASIS Thunderbolt 3 enclosure on November 13, and spent November 22 to 23 on the mini's own port R4.",
     path=[MINI, UPLINK, DOCK, ("wire", "40 Gb/s USB4", "tb"), ("node", "Mokin enclosure", "ASMedia 246x", None), ("wire", "PCIe Gen4 x4", "tb"), ("node", "990 PRO 1 TB", "volume DATA", "me")],
@@ -196,7 +198,7 @@ D.append(dict(
             ("Enclosure", "Mokin USB4 enclosure, fanless. Until November 13 an ACASIS TBU405Pro (Thunderbolt 3), which holds Media since December 12."),
             ("Enclosure chip", 'ASMedia 246x <span class="mono">(device 0x2463)</span>, firmware 53.26'),
             ("Enclosure link", "40 Gb/s USB4, on a Wavlink Thunderbolt port next to Media, on the dock's power. On the mini's port R4 from November 22 to 23."),
-            ("Volume", "DATA (APFS, FileVault-encrypted since December 11), formerly SAMSUNG SSD. 103 GB used, 897 GB free (November 22)."),
+            ("Volume", "DATA (APFS, FileVault-encrypted since December 11), formerly SAMSUNG SSD. 188 GB used of 1.0 TB (December 18)."),
             ("History", "Came over from the MacBook Pro."),
         ])),
         sec("Measured speed", bars([
@@ -378,7 +380,7 @@ D.append(dict(
             ("Panel", "24-inch Fast IPS, 2560×1440"),
             ("Refresh", "180 Hz, 185 Hz overclocked, variable refresh"),
             ("Brightness", "400 nits, HDR400"),
-            ("Colour", '8-bit plus FRC (sold as "10-bit"), about 95% DCI-P3 wide gamut'),
+            ("Color", '8-bit plus FRC (sold as "10-bit"), about 95% DCI-P3 wide gamut'),
             ("Contrast", "1000:1"),
         ])),
         sec("How it is connected", spec([
@@ -386,14 +388,14 @@ D.append(dict(
             ("Cable", "USB-C to DisplayPort"),
             ("Signal", "DisplayPort alt mode, 4 lanes at HBR3, no compression (no DSC)"),
             ("Running at", "Looks like 2560×1440 in HiDPI (5120×2880 backing) at 180 Hz, VRR 50 to 180 Hz"),
-            ("Colour", "RGB Full, 10-bit, with its own H24T7 colour profile"),
+            ("Color", "RGB Full, 10-bit, with its own H24T7 color profile"),
             ("Role", "Main display"),
         ])),
         sec("Things to know", notes([
             'Keep it off the <a href="wavlink-dock.html">Wavlink dock</a>. From November 22 to 23 it ran through the dock to free a port for DATA. Writes behind the dock capped near 1.5 GB/s, and after a restart on the morning of November 23 this screen stayed dark, cause not found. It went back to R4 that day.',
             "Until November 16 it ran on the mini's HDMI port, which held it to 144 Hz with no VRR (the monitor's HDMI maximum). There macOS picked YCbCr Limited with a generic profile and it needed a manual fix in BetterDisplay. On DisplayPort it came up RGB Full with its own profile.",
             'A <a href="ktc-h24t7-hdmi.html">second H24T7</a> sits to its left, on DisplayPort from port R1. Both report the same identity to macOS, so tell them apart by port.',
-            'Its HDMI input carries the <a href="../macbook-pro.html">MacBook</a>, over a USB-C to HDMI cable from that machine\'s dock, at 144 Hz. Both computers stay plugged in; the monitor\'s input button switches between them, no KVM.',
+            'Its HDMI input carries the <a href="../macbook-pro.html">MacBook</a>, at 144 Hz. One of the two KTCs is fed from the MacBook\'s own HDMI port, the other from its Ivanky dock. Both computers stay plugged in; the monitor\'s input button switches between them, no KVM.',
         ])),
     ]))
 
@@ -411,12 +413,12 @@ D.append(dict(
             ("Cable", "USB-C to DisplayPort"),
             ("Signal", "DisplayPort alt mode, 4 lanes at HBR3, no compression (no DSC)"),
             ("Running at", "Looks like 2560×1440 in HiDPI (5120×2880 backing) at 180 Hz, VRR 50 to 180 Hz"),
-            ("Colour", "RGB Full, 10-bit, with its own H24T7 colour profile"),
+            ("Color", "RGB Full, 10-bit, with its own H24T7 color profile"),
             ("Role", "Second display"),
         ])),
         sec("Things to know", notes([
             "Keep it on DisplayPort. Through an HDMI 1.4-class USB-C to HDMI cable it dropped to 75 Hz.",
-            'Its HDMI input carries the <a href="../macbook-pro.html">MacBook</a>, over a USB-C to HDMI cable from that machine\'s dock, at 144 Hz. That is plenty for work. Both computers stay plugged in; the monitor\'s input button switches between them, no KVM.',
+            'Its HDMI input carries the <a href="../macbook-pro.html">MacBook</a>, at 144 Hz. One of the two KTCs is fed from the MacBook\'s own HDMI port, the other from its Ivanky dock. That is plenty for work. Both computers stay plugged in; the monitor\'s input button switches between them, no KVM.',
             "All three of the mini's back Thunderbolt ports are in use: this display on R1, the main display on R4 and the dock on R2.",
         ])),
     ]))
@@ -434,7 +436,7 @@ D.append(dict(
             ("Panel", "24-inch IPS, 1920×1080"),
             ("Refresh", "100 Hz, the panel's maximum"),
             ("Brightness", "250 nits"),
-            ("Colour", "8-bit, 99% sRGB"),
+            ("Color", "8-bit, 99% sRGB"),
             ("Contrast", "1500:1"),
         ])),
         sec("Status", spec([
@@ -525,7 +527,7 @@ D.append(dict(
             ("Nov 15, 2026", "en1 · Wi-Fi 7, 5 GHz", "179 Mb/s", "270 Mb/s", "15.5 ms"),
             ("Nov 7, 2026", "en1 · Wi-Fi 7, 5 GHz", "226 Mb/s", "238 Mb/s", "17 ms"),
         ], num=(2, 3, 4)),
-            '<p class="note-t">Wired has held at 2.1 to 2.3 Gb/s across six tests. On 5 GHz Wi-Fi managed about a tenth of that: three runs on November 16 gave 220 to 258 Mb/s down and 252 to 289 Mb/s up. On 6 GHz (channel 37, 160 MHz) on November 20 it reached 743 down and 937 up, about a third of wired. Router ping on November 16: 0.68 ms average, no loss.</p>'),
+            '<p class="note-t">Wired has held at 2.1 to 2.3 Gb/s across seven tests. On 5 GHz Wi-Fi managed about a tenth of that: three runs on November 16 gave 220 to 258 Mb/s down and 252 to 289 Mb/s up. On 6 GHz (channel 37, 160 MHz) on November 20 it reached 743 down and 937 up, about a third of wired. Router ping on November 16: 0.68 ms average, no loss.</p>'),
         sec("Things to know", notes([
             "The mini also has Wi-Fi 7 (en1) connected, but the wired port is the default route.",
             'A second 2.5 Gb port sits unused on the dock: the <a href="lan-adapter.html">Realtek LAN adapter</a>.',
@@ -535,7 +537,7 @@ D.append(dict(
 SLUGS = [d["slug"] for d in D]
 for i, d in enumerate(D):
     prev, nxt = D[i - 1], D[(i + 1) % len(D)]
-    hero = (f'<div class="eyebrow"><a href="../mac-mini.html">Mac mini setup</a> / {d["group"]} / <b>{d["spd"]}</b></div>\n'
+    hero = (f'<div class="eyebrow"><a href="../index.html">Home</a> / <a href="../mac-mini.html">Mac mini setup</a> / {d["group"]} / <b>{d["spd"]}</b></div>\n'
             f'<h1>{d["name"]} <em>{d["em"]}</em></h1>\n<p class="lede">{d["lede"]}</p>\n{path(d["path"])}\n{stats(d["stats"])}')
     pager = (f'<div class="pager"><a href="{prev["slug"]}.html">&larr; {prev["name"]}</a>'
              f'<a href="../mac-mini.html">All devices</a><a href="{nxt["slug"]}.html">{nxt["name"]} &rarr;</a></div>')
@@ -603,7 +605,7 @@ hub = "\n".join([
             ("Scratch Disk · KingSpec", "alone, behind the hub, Dec 20", 1004, 917, "usb"),
             ("Mirror drive · Expansion Desk", "new file written; mirrored files read, Dec 22", 68, 174, "usb5"),
         ]),
-        '<p class="note-t">Each NVMe drive alone gets its full speed; together DATA and Media split the dock\'s ceiling, about 4.0 GB/s each way.</p>'),
+        '<p class="note-t">Each NVMe drive alone gets its full speed; together DATA and Media split the dock\'s ceiling, about 4.0 GB/s each way. That combined test ran before Media moved to its slower ACASIS enclosure on December 12.</p>'),
     sec("Storage", table(["Volume", "Drive", "Used", "Size", "Temp"], [
         ("Macintosh HD", "Apple 512 GB internal", "236 GB", "494 GB", "35 °C"),
         (L("media", "Media"), "Crucial P310 2 TB, ACASIS enclosure (fan)", "1.21 TB", "2.0 TB", "30 °C"),
@@ -632,7 +634,7 @@ hub = "\n".join([
     ]), '<p class="note-t">The MacBook Pro is no longer cabled to the mini. It runs from its own dock. See the <a href="macbook-pro.html">MacBook Pro page</a>.</p>'),
     sec("Desk layout PDFs", '<p class="note-t">Printable layouts of both desks: the mini on December 22, the MacBook on November 27.</p>', '<div class="grid"><a class="card" href="downloads/mac-mini-desk-layout-2026-12-22.pdf"><span class="spd">PDF · Dec 22, 2026</span><b>Mac mini desk layout</b><span>Port diagram, negotiated links, storage and drive speeds.</span><span class="go">Open PDF &rarr;</span></a><a class="card" href="downloads/macbook-pro-desk-layout-2026-11-27.pdf"><span class="spd">PDF · Nov 27, 2026</span><b>MacBook Pro desk layout</b><span>The MacBook on the Ivanky 13-in-1 USB-C dock, its backups and network.</span><span class="go">Open PDF &rarr;</span></a></div>'),
 ])
-hero = ('<div class="eyebrow">Layout December 22, 2026 · Mac18,5</div>\n'
+hero = ('<div class="eyebrow"><a href="index.html">Home</a> / Layout December 22, 2026 · Mac18,5</div>\n'
         '<h1>Mac mini <em>desk setup</em></h1>\n'
         '<p class="lede">My play toy: an Apple M6 Mac mini, what is plugged into it, the chip inside each device, and the speed every link actually runs at.</p>\n'
         + stats([("40", "Gb/s", "dock uplink"), ("~4.0", "GB/s", "drives behind the dock, combined"), ("6", "drives", "14 TB in all"), ("180 + 180", "Hz", "two displays"), ("0", "data errors", "in any drive test")]))
