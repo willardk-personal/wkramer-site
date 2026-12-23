@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mirror drive · Mac mini setup</title><meta name="description" content="Seagate Expansion Desk 8 TB hard drive with its own power supply, on the dock. Nightly copies of Media, the home folder and DATA.">
+<title>Mirror drive · Mac mini setup</title><meta name="description" content="Seagate Expansion Desk 8 TB hard drive with its own power supply, on the USB hub on the mini&#x27;s front port. Nightly copies of Media, the home folder and DATA.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../site.css">
@@ -10,17 +10,17 @@
 <div class="hero">
 <div class="eyebrow"><a href="../mac-mini.html">Mac mini setup</a> / Storage / <b>5 Gb/s USB</b></div>
 <h1>Mirror drive <em>Seagate Expansion Desk 8 TB</em></h1>
-<p class="lede">The second copy of what Time Machine leaves out. A Seagate Expansion Desk 8 TB hard drive on the Wavlink dock, with its own power supply, filled every night at 03:30 by a mirror script. Set up December 20, 2026.</p>
-<div class="path" aria-label="Signal path from the Mac mini"><a class="hop" href="../mac-mini.html"><b>Mac mini M6</b><span>Mac18,5</span></a><div class="wire b-tb"><span>40 Gb/s · R2</span><i></i></div><a class="hop" href="wavlink-dock.html"><b>Wavlink dock</b><span>WL-UTD58</span></a><div class="wire b-usb5"><span>front port · 5 Gb/s</span><i></i></div><div class="hop me"><b>Seagate Expansion Desk 8 TB</b><span>three mirror volumes</span></div></div>
+<p class="lede">The second copy of what Time Machine leaves out. A Seagate Expansion Desk 8 TB hard drive on the UGREEN USB hub on the mini's front USB-C port, with its own power supply, filled every night at 03:30 by a mirror script. Set up December 20, 2026.</p>
+<div class="path" aria-label="Signal path from the Mac mini"><a class="hop" href="../mac-mini.html"><b>Mac mini M6</b><span>Mac18,5</span></a><div class="wire b-usb"><span>front USB-C · 10 Gb/s</span><i></i></div><div class="hop"><b>UGREEN USB hub</b><span>Genesys 05e3:0625</span></div><div class="wire b-usb5"><span>5 Gb/s</span><i></i></div><div class="hop me"><b>Seagate Expansion Desk 8 TB</b><span>three mirror volumes</span></div></div>
 <div class="stats"><div class="stat"><b>174<small>MB/s</small></b><span>read, mirrored files</span></div><div class="stat"><b>68<small>MB/s</small></b><span>write</span></div><div class="stat"><b>1.64<small>TB</small></b><span>used of 8 TB</span></div><div class="stat"><b>03:30<small></small></b><span>every night</span></div></div>
 </div></div></div>
 <div class="wrap"><main>
 <section><h2>The drive</h2>
 <div class="scroll"><table class="spec"><tbody>
 <tr><td>Drive</td><td>Seagate Expansion Desk 8 TB desktop hard drive <span class="mono">(0bc2:20aa)</span></td></tr>
-<tr><td>Power</td><td>Its own power supply. It does not draw from the dock.</td></tr>
+<tr><td>Power</td><td>Its own power supply. It does not run on the hub's power.</td></tr>
 <tr><td>Recording</td><td>SMR (shingled). The USB bridge hides the model number of the drive inside.</td></tr>
-<tr><td>Link</td><td>USB 5 Gb/s on the dock's front Thunderbolt port, straight on its Intel USB hub <span class="mono">(0x01210000)</span></td></tr>
+<tr><td>Link</td><td>USB 5 Gb/s on a blue USB-A port of the UGREEN USB hub <span class="mono">(Genesys 05e3:0625)</span> on the mini's front USB-C, since December 22; this drive is <span class="mono">0x02213000</span>. It shares the hub's 10 Gb/s link with <a href="ssd-backup.html">SSD BACKUP</a> and the <a href="scratch-disk.html">Scratch Disk</a></td></tr>
 <tr><td>Layout</td><td>One APFS container with three case-insensitive, FileVault-encrypted volumes sharing its space. 6.36 TB still free.</td></tr>
 <tr><td>Job</td><td>Nightly copies, not Time Machine</td></tr>
 </tbody></table></div>
@@ -39,10 +39,10 @@
 <section><h2>Measured speed</h2>
 <div class="bars"><div class="bar b-usb5"><div class="lab">Mirrored files<small>Dec 22, read-only, alone</small></div><div class="t w"><span><em>write not tested</em></span></div><div class="t r"><i style="width:22.8%"></i><span>174 <em>MB/s read</em></span></div></div>
 <div class="bar b-usb5"><div class="lab">New 8 GB test file<small>Dec 22, alone</small></div><div class="t w"><i style="width:8.9%"></i><span>68 <em>MB/s write</em></span></div><div class="t r"><i style="width:11.0%"></i><span>84 <em>MB/s read</em></span></div></div></div>
-<p class="note-t">fio, 8 GB direct I/O, no errors. Mirrored files: median of three large files already on the drive. Test file: median of three passes, written and read straight back, which this drive does much more slowly. The bar scale ends at 625 MB/s, the ceiling of a 5 Gb/s USB link. Random 4k reads: 246 per second at queue depth 32, 98 at queue depth 1. Slow next to the SSDs, as a hard drive is, and fine for a nightly copy.</p>
+<p class="note-t">fio, 8 GB direct I/O, no errors. Mirrored files: median of three large files already on the drive. Test file: median of three passes, written and read straight back, which this drive does much more slowly. Both ran on the Wavlink dock, before the move to the hub; on the hub one of the same files read at 148 MB/s, against 151 on the dock. The bar scale ends at 625 MB/s, the ceiling of a 5 Gb/s USB link. Random 4k reads: 246 per second at queue depth 32, 98 at queue depth 1. Slow next to the SSDs, as a hard drive is, and fine for a nightly copy.</p>
 </section>
 <section><h2>Things to know</h2>
-<ul class="notes"><li>An SMR drive can slow down on long writes once its cache fills. The nightly copies are usually small, so it rarely matters here.</li><li>It has its own power supply, but its data runs through the dock, so it goes offline if the dock disconnects. Eject it before unplugging.</li><li>The <a href="backup-hdd.html">Backup hard drive</a> is kept unplugged as an archive.</li></ul>
+<ul class="notes"><li>An SMR drive can slow down on long writes once its cache fills. The nightly copies are usually small, so it rarely matters here.</li><li>Its data runs through the hub, so it goes offline if the hub is unplugged. Eject it first.</li><li>The <a href="backup-hdd.html">Backup hard drive</a> is kept unplugged as an archive.</li></ul>
 </section>
 <p class="note-t">Read from system_profiler, smartctl and fio on the Mac mini. Checked December 22, 2026.</p>
 <div class="pager"><a href="ssd-backup.html">&larr; SSD BACKUP</a><a href="../mac-mini.html">All devices</a><a href="backup-hdd.html">Backup &rarr;</a></div>
